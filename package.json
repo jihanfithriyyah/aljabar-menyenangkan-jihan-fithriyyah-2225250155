@@ -1,0 +1,10 @@
+{
+  "name": "aljabar-menyenangkan",
+  "version": "2.0.0",
+  "description": "Website belajar menyederhanakan bentuk aljabar bersama Kak Jihan, dengan chatbot DeepSeek berbasis RMT dan Cognitive Load",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" }
+}

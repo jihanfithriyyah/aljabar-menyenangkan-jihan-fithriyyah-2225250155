@@ -676,6 +676,9 @@ if (layarMulai) {
     const s = SOAL[nomor];
     elNo.textContent = nomor + 1;
     elBilah.style.width = `${(nomor / SOAL.length) * 100}%`;
+    // konteks soal untuk chatbot (tanpa kunci jawaban)
+    window.konteksKuis = { nomor: nomor + 1, tanya: s.tanya, opsi: s.opsi, sudahDijawab: false };
+    window.dispatchEvent(new Event("soal-berganti"));
     elTanya.innerHTML = `<span style="display:inline-block;margin-bottom:8px;padding:3px 12px;border-radius:999px;background:var(--ungu-pucat);color:var(--ungu);font-size:0.78rem;font-weight:700">${NAMA_INDIKATOR[s.indikator]}</span><br>${nomor + 1}. ${s.tanya}`;
     elBahas.className = "penjelasan-soal";
     tombolBerikut.style.display = "none";
@@ -696,6 +699,7 @@ if (layarMulai) {
     const dipilih = tombol.dataset.teks;
     const benar = dipilih === s.jawaban;
     jawabanSiswa.push({ dipilih, benar });
+    if (window.konteksKuis) window.konteksKuis.sudahDijawab = true;
 
     elOpsi.querySelectorAll(".opsi").forEach((b) => {
       b.disabled = true;
@@ -718,6 +722,7 @@ if (layarMulai) {
 
   // ---- Layar 3: hasil ----
   function tampilHasil() {
+    window.konteksKuis = null;
     const jumlahBenar = jawabanSiswa.filter((j) => j.benar).length;
     const nilai = jumlahBenar * 10;
     const namaDepan = nama.split(" ")[0];

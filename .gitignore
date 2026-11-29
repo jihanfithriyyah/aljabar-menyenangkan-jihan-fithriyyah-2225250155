@@ -1,0 +1,8 @@
+# Rahasia: jangan pernah diunggah ke GitHub
+.env
+.env.*
+!.env.example
+
+node_modules/
+.netlify/
+*.zip

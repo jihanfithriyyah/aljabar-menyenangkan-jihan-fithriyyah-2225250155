@@ -665,3 +665,54 @@ footer strong { color: var(--putih); }
   .langkah-tampil .ekspresi .suku { padding: 3px 9px; }
   .langkah-tampil .ekspresi.lama { gap: 3px; }
 }
+[hidden] { display: none !important; }
+
+/* =========================================================
+   19. CHATBOT "TANYA KAK JIHAN"
+   ========================================================= */
+.cb { position: fixed; right: 20px; bottom: 20px; z-index: 90; font-family: var(--font); }
+.cb-tombol {
+  display: flex; align-items: center; gap: 10px; border: 0; cursor: pointer;
+  padding: 8px 18px 8px 8px; border-radius: 999px; color: var(--putih); font: inherit; font-weight: 600;
+  background: linear-gradient(135deg, var(--ungu-cerah), var(--ungu));
+  box-shadow: 0 10px 28px rgba(91, 43, 214, 0.45); animation: berdenyut 3s ease-in-out infinite;
+}
+.cb-tombol-ikon { width: 40px; height: 40px; border-radius: 50%; background: var(--ungu-tua); display: grid; place-items: center; font-weight: 800; }
+.cb-jendela {
+  width: min(380px, calc(100vw - 32px)); height: min(580px, calc(100vh - 110px));
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--putih); border-radius: 22px; box-shadow: 0 20px 50px rgba(28, 11, 69, 0.3);
+  animation: muncul 0.3s both;
+}
+.cb-jendela[hidden], .cb-tombol[hidden] { display: none; }
+.cb-kepala { display: flex; align-items: center; gap: 12px; padding: 14px 16px; color: var(--putih);
+  background: linear-gradient(135deg, var(--ungu-tua), var(--ungu)); }
+.cb-kepala small { display: block; color: var(--ungu-muda); font-size: 0.78rem; }
+.cb-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--ungu-cerah); display: grid; place-items: center; font-weight: 800; border: 2px solid var(--ungu-muda); }
+.cb-tutup { margin-left: auto; background: none; border: 0; color: var(--putih); font-size: 1.1rem; cursor: pointer; padding: 6px; }
+.cb-tahap { display: flex; align-items: center; gap: 6px; padding: 8px 16px; background: var(--ungu-pucat); font-size: 0.78rem; }
+.cb-tahap span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #e4ddff; color: var(--ungu); font-weight: 700; transition: 0.3s; }
+.cb-tahap span.aktif { background: var(--ungu); color: var(--putih); }
+.cb-tahap em { font-style: normal; color: var(--ungu-tua); font-weight: 600; margin-left: 4px; }
+.cb-isi { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--latar); }
+.cb-pesan { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 0.92rem; line-height: 1.55; animation: muncul 0.25s both; }
+.cb-pesan.kj { align-self: flex-start; background: var(--putih); border: 1px solid #e4ddff; border-bottom-left-radius: 4px; }
+.cb-pesan.saya { align-self: flex-end; background: var(--ungu); color: var(--putih); border-bottom-right-radius: 4px; }
+.cb-pesan.mengetik { color: var(--teks-pudar); font-style: italic; }
+.cb-eks { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px; vertical-align: middle; }
+.cb-eks .suku { padding: 0 6px; border-radius: 6px; animation: none; font-weight: 600; }
+.cb-pesan.saya .cb-eks .op { color: var(--ungu-muda); }
+.cb-cepat { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 12px 0; }
+.cb-cepat button { border: 1px solid #e4ddff; background: var(--putih); color: var(--ungu); border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+.cb-cepat button:hover { background: var(--ungu-pucat); }
+.cb-form { display: flex; gap: 8px; padding: 10px 12px; }
+.cb-form textarea { flex: 1; resize: none; border: 2px solid #e4ddff; border-radius: 14px; padding: 9px 12px; font: inherit; font-size: 0.92rem; outline: none; max-height: 90px; }
+.cb-form textarea:focus { border-color: var(--ungu-cerah); }
+.cb-form button { width: 44px; border: 0; border-radius: 14px; background: var(--ungu); color: var(--putih); font-size: 1.1rem; cursor: pointer; }
+.cb-galat { color: #d93a3a; font-size: 0.78rem; padding: 0 14px 8px; min-height: 0; }
+.cb-galat:empty { display: none; }
+@media (max-width: 520px) {
+  .cb { right: 12px; bottom: 12px; }
+  .cb-tombol-teks { display: none; }
+  .cb-tombol { padding: 6px; }
+}
