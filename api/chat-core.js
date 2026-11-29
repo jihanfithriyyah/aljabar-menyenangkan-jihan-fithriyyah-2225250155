@@ -31,9 +31,15 @@ async function tanyaDeepSeek(body) {
     konteksKuis: body.konteksKuis || null
   });
 
-  const jawab = await fetch("https://api.deepseek.com/chat/completions", {
+  // Alamat layanan: DeepSeek langsung (bawaan) atau perantara seperti OpenRouter
+  const alamat = (process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com").replace(/\/+$/, "");
+  const jawab = await fetch(alamat + "/chat/completions", {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${kunci}` },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${kunci}`,
+      "X-Title": "Aljabar Menyenangkan"
+    },
     body: JSON.stringify({
       model: process.env.DEEPSEEK_MODEL || "deepseek-chat",
       messages: [{ role: "system", content: promptSistem }, ...pesanBersih],
@@ -49,7 +55,7 @@ async function tanyaDeepSeek(body) {
   }
 
   const hasil = await jawab.json();
-  const balasan = hasil.choices?.[0]?.message?.content?.trim() || "Maaf, Kak Jihan belum bisa menjawab. Coba tulis ulang pertanyaanmu, ya.";
+  const balasan = (hasil.choices?.[0]?.message?.content || "").replace(/<think>[\s\S]*?<\/think>/g, "").trim() || "Maaf, Kak Jihan belum bisa menjawab. Coba tulis ulang pertanyaanmu, ya.";
   return { status: 200, data: { balasan } };
 }
 
