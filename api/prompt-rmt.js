@@ -88,8 +88,9 @@ function buatPromptSistem({ halaman, namaSiswa, levelBantuan, konteksKuis }) {
   if (namaSiswa) konteks += `- Nama siswa: ${namaSiswa}\n`;
   konteks += `- Level bantuan yang diminta: ${levelBantuan ?? 0} (0 = belum minta, 3 = paling banyak)\n`;
   if (konteksKuis && konteksKuis.tanya) {
-    konteks += `- Siswa sedang mengerjakan kuis soal nomor ${konteksKuis.nomor}: "${konteksKuis.tanya}"\n`;
-    konteks += `- Pilihan jawaban: ${(konteksKuis.opsi || []).join(" | ")}\n`;
+    konteks += `- Siswa sedang mengerjakan ${konteksKuis.literasi ? "Soal Literasi (soal uraian, skor per tahapan)" : "kuis"} nomor ${konteksKuis.nomor}: "${konteksKuis.tanya}"\n`;
+    if ((konteksKuis.opsi || []).length) konteks += `- Pilihan jawaban: ${konteksKuis.opsi.join(" | ")}\n`;
+    if (konteksKuis.jawabanSiswa) konteks += `- Jawaban siswa sejauh ini: "${String(konteksKuis.jawabanSiswa).slice(0, 500)}"\n`;
     konteks += konteksKuis.sudahDijawab
       ? `- Siswa SUDAH menjawab soal ini, kamu boleh membahas jawabannya.\n`
       : `- Siswa BELUM menjawab soal ini. JANGAN bocorkan pilihan yang benar.\n`;

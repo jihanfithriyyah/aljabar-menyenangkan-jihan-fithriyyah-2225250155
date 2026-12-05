@@ -716,3 +716,34 @@ footer strong { color: var(--putih); }
   .cb-tombol-teks { display: none; }
   .cb-tombol { padding: 6px; }
 }
+
+/* =========================================================
+   20. HALAMAN SOAL LITERASI
+   ========================================================= */
+.literasi-wadah { max-width: 860px; display: grid; gap: 24px; }
+.petunjuk-literasi { padding-left: 20px; color: var(--teks); }
+.petunjuk-literasi li { margin-bottom: 4px; }
+.soal-kepala { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+.label-indikator { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--ungu-pucat); color: var(--ungu); font-weight: 700; font-size: 0.85rem; }
+.soal-isi { line-height: 1.8; }
+.soal-isi p { margin-bottom: 10px; }
+.soal-isi ol { padding-left: 22px; margin-bottom: 10px; }
+.eks { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; vertical-align: middle; }
+.eks .suku { padding: 1px 8px; font-weight: 600; animation: none; }
+.rumus-soal { text-align: center; font-weight: 700; font-size: 1.1rem; }
+.catatan-bendahara { margin: 6px 0 12px; padding: 12px 18px; border-radius: 12px; background: #fffbea; border: 2px dashed #f2c94c; font-family: "Courier New", monospace; }
+.catatan-bendahara p { margin: 2px 0; }
+.label-jawab { display: block; margin-top: 10px; font-weight: 600; font-size: 0.95rem; }
+.kotak-jawab {
+  width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 14px; border: 2px solid #e4ddff;
+  font-family: inherit; font-size: 0.98rem; color: var(--teks); resize: vertical; outline: none;
+}
+.kotak-jawab:focus { border-color: var(--ungu-cerah); box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15); }
+.soal-tombol { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+.soal-tombol .tombol { padding: 10px 18px; font-size: 0.9rem; }
+.tersimpan { font-size: 0.82rem; color: var(--k); }
+.literasi-akhir { text-align: center; }
+.ringkasan-literasi h2 { font-size: 1.2rem; margin-bottom: 4px; }
+.ringkasan-literasi .ringkas-item { padding: 12px 16px; border-radius: 12px; background: var(--latar); margin-top: 12px; }
+.ringkasan-literasi pre { white-space: pre-wrap; font-family: inherit; margin-top: 6px; }
+.ringkasan-literasi .kosong { color: #b42323; font-style: italic; }

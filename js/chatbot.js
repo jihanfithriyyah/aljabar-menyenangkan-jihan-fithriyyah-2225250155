@@ -264,6 +264,16 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
     { kata: ["contoh 6", "contoh soal 6", "taman"],
       jawab: "[TAHAP:1]\nContoh 6 (keliling taman): panjang `(2x + 3)` meter dan lebar `(x − 1)` meter.\nRumus keliling persegi panjang apa yang kamu ingat?" },
 
+    // ---------- D2. Soal Literasi (pre-test/post-test) ----------
+    { kata: ["soal literasi nomor 1", "toko a dan toko b"],
+      jawab: "[TAHAP:1]\nAyo identifikasi dulu. Paket A berisi 2 kantong, tiap kantong `3x + 2y`, lalu dapat potongan `x − y`.\nBagaimana menuliskan Paket A sebagai satu bentuk aljabar? Setelah itu, coba juga Paket B." },
+    { kata: ["soal literasi nomor 2", "kebun pak budi", "pagar kawat"],
+      jawab: "[TAHAP:1]\nPagar dipasang di sekeliling kebun, kecuali di bagian pintu.\nRumus keliling persegi panjang apa yang kamu ingat? Lalu, lebar pintu harus ditambah atau dikurangi?" },
+    { kata: ["soal literasi nomor 3", "taman sekolah"],
+      jawab: "[TAHAP:2]\nLangkah pertama: buka kedua kurung dengan sifat distributif. Hati-hati dengan −2 di depan kurung kedua!\nBerapa hasil `−2 × (−4b)`? Tulis hasil penjabaranmu, nanti Kak Jihan cek." },
+    { kata: ["soal literasi nomor 4", "catatan bendahara"],
+      jawab: "[TAHAP:1]\nCoba kerjakan sendiri dulu bagian `−3(2x − 4)`, lalu bandingkan dengan catatan bendahara.\nDi baris mana hasilmu berbeda dengan catatan bendahara?" },
+
     // ---------- E. Belajar, perasaan, dan cara pakai ----------
     { kata: ["bingung", "tidak paham", "gak paham", "ga paham", "nggak ngerti", "gak ngerti", "ga ngerti", "tidak mengerti", "susah"], jenis: "umum",
       jawab: "[TAHAP:1]\nTidak apa-apa bingung, itu tanda kamu sedang belajar!\nCoba tulis soalnya, atau ceritakan bagian mana yang membuatmu bingung: membuka kurung, suku sejenis, atau soal cerita?" },
@@ -346,7 +356,7 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
 
     // --- Saat kuis: jangan bocorkan jawaban ---
     const kk = window.konteksKuis;
-    if (kk && !kk.sudahDijawab && !soalDemo) {
+    if (kk && !kk.sudahDijawab && !kk.literasi && !soalDemo) {
       const lvl = Math.max(levelBantuan, 1);
       if (lvl === 1) return "[TAHAP:1]\nAyo baca soal nomor " + kk.nomor + " pelan-pelan.\nInformasi apa saja yang diketahui, dan apa yang ditanyakan?";
       if (lvl === 2) return "[TAHAP:2]\nUbah dulu ceritanya menjadi bentuk aljabar, lalu sederhanakan: buka kurung, kumpulkan suku sejenis.\nBentuk aljabar apa yang kamu dapat?";
@@ -484,6 +494,13 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
   kolom.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); kirim(kolom.value); }
   });
+
+  // Dipanggil dari halaman Soal Literasi: buka chat untuk soal tertentu
+  window.bukaChatKakJihan = function (pesan, ekspresi) {
+    buka();
+    soalDemo = ekspresi || ""; tahapDemo = ekspresi ? 1 : 0; levelBantuan = 0;
+    if (pesan) kirim(pesan);
+  };
 
   // Saat soal kuis berganti, bantuan kembali ke level 0
   window.addEventListener("soal-berganti", () => { levelBantuan = 0; });

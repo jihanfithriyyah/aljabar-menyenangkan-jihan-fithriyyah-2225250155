@@ -3,9 +3,9 @@
    dan tetap terbuka walau sinyal hilang.
    Setiap kali ada perubahan besar, naikkan angka VERSI di bawah.
    ========================================================= */
-const VERSI = "aljabar-v2";
+const VERSI = "aljabar-v3";
 const FILE_UTAMA = [
-  "./", "./index.html", "./kenalan.html", "./metode.html", "./contoh.html", "./kuis.html",
+  "./", "./index.html", "./kenalan.html", "./metode.html", "./contoh.html", "./kuis.html", "./literasi.html",
   "./css/style.css", "./js/script.js", "./js/chatbot.js", "./manifest.json",
   "./icons/icon-192.png", "./icons/icon-512.png"
 ];

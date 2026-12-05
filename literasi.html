@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aljabar Menyenangkan – Soal Literasi Matematika</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1c0b45">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= MENU ATAS ================= -->
+  <nav class="navbar">
+    <div class="wadah">
+      <a href="index.html" class="logo"><span class="logo-ikon">x</span> Aljabar Menyenangkan</a>
+      <button class="tombol-menu" aria-label="Buka menu"><span></span><span></span><span></span></button>
+      <ul class="menu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="kenalan.html">Kenalan Aljabar</a></li>
+        <li><a href="metode.html">Metode</a></li>
+        <li><a href="contoh.html">Contoh Soal</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="literasi.html">Soal Literasi</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================= JUDUL HALAMAN ================= -->
+  <header class="hero-kecil">
+    <div class="wadah">
+      <span class="lencana-langkah">Soal Literasi Matematika</span>
+      <h1>Soal Literasi Matematika</h1>
+      <p>4 soal: Reasoning, Formulating, Employing, dan Interpreting/Evaluating</p>
+    </div>
+  </header>
+
+  <section class="bagian">
+    <div class="wadah literasi-wadah">
+
+      <div class="kotak muncul-saat-gulir">
+        <h2 style="font-size:1.2rem;margin-bottom:6px">Petunjuk</h2>
+        <ol class="petunjuk-literasi">
+          <li>Tulis namamu terlebih dahulu.</li>
+          <li>Kerjakan setiap soal dengan menuliskan <b>langkah-langkah</b> penyelesaiannya, bukan hanya jawaban akhir.</li>
+          <li>Kalau buntu, klik <b>Tanya Kak Jihan tentang soal ini</b>. Kak Jihan akan memberi petunjuk, bukan jawaban.</li>
+          <li>Setelah selesai, klik <b>Selesai &amp; Lihat Ringkasan</b>, lalu screenshot atau salin jawabanmu untuk dikumpulkan ke guru.</li>
+        </ol>
+        <div class="kolom-nama" style="max-width:100%;margin-top:14px">
+          <label for="nama-literasi">Nama lengkap</label>
+          <input type="text" id="nama-literasi" placeholder="Contoh: Aisyah Putri" maxlength="40">
+          <p class="pesan-error" id="error-literasi"></p>
+        </div>
+      </div>
+
+        <article class="kotak soal-literasi muncul-saat-gulir" id="soal-1" data-ringkas="Toko A dan Toko B menjual paket alat tulis berisi buku (x) dan pulpen (y). Paket Toko A: 2 kantong, tiap kantong berisi 3x + 2y, lalu mendapat potongan x − y. Paket Toko B: 3 kantong, tiap kantong berisi 2x + y, lalu ditambah biaya kemasan y. Paket mana yang lebih murah secara aljabar? Tunjukkan langkah dan alasannya.">
+          <div class="soal-kepala">
+            <span class="metode-nomor">1</span>
+            <div>
+              <span class="label-indikator">Mathematical Reasoning</span>
+              <p class="catatan">Membandingkan, memberi alasan, dan mengambil keputusan · Skor maksimum 6</p>
+            </div>
+          </div>
+          <div class="soal-isi">
+          <p>Toko A dan Toko B menjual paket alat tulis yang berisi buku (<i>x</i>) dan pulpen (<i>y</i>) dengan harga promo.</p>
+          <ol type="a">
+            <li>Paket Toko A terdiri dari 2 kantong, di mana setiap kantong berisi <span class="eks" data-warnai="3x + 2y"></span>, lalu mendapat potongan harga sebesar <span class="eks" data-warnai="x − y"></span>.</li>
+            <li>Paket Toko B terdiri dari 3 kantong, di mana setiap kantong berisi <span class="eks" data-warnai="2x + y"></span>, lalu ditambah biaya kemasan sebesar <span class="eks" data-warnai="y"></span>.</li>
+          </ol>
+          <p>Jika kamu ingin membeli paket tersebut, manakah paket yang memiliki total nilai/harga lebih murah (lebih sedikit) secara aljabar? Tunjukkan langkah penyederhanaan dan berikan alasan atas jawabanmu!</p>
+          </div>
+          <label class="label-jawab" for="jawab-1">Jawabanmu (tulis langkah demi langkah):</label>
+          <textarea class="kotak-jawab" id="jawab-1" rows="6" placeholder="Contoh:&#10;Paket A = ...&#10;= ...&#10;Kesimpulan: ..."></textarea>
+          <div class="soal-tombol">
+            <button class="tombol tombol-terang tanya-soal" data-no="1">Tanya Kak Jihan tentang soal ini</button>
+            <span class="tersimpan" id="simpan-1"></span>
+          </div>
+        </article>
+
+        <article class="kotak soal-literasi muncul-saat-gulir" id="soal-2" data-ringkas="Kebun Pak Budi berbentuk persegi panjang dengan panjang (3p + 5) meter dan lebar (2p − 1) meter. Sekeliling kebun dipasangi pagar, kecuali pintu masuk selebar (p + 2) meter. Tuliskan bentuk aljabar paling sederhana untuk panjang pagar kawat yang dibutuhkan.">
+          <div class="soal-kepala">
+            <span class="metode-nomor">2</span>
+            <div>
+              <span class="label-indikator">Formulating Situations Mathematically</span>
+              <p class="catatan">Mengubah situasi nyata menjadi model matematika · Skor maksimum 6</p>
+            </div>
+          </div>
+          <div class="soal-isi">
+          <p>Pak Budi memiliki sebidang kebun berbentuk persegi panjang. Panjang kebun tersebut adalah <span class="eks" data-warnai="(3p + 5)"></span> meter dan lebarnya adalah <span class="eks" data-warnai="(2p − 1)"></span> meter. Di sekeliling kebun tersebut akan dipasangi pagar kawat, namun terdapat bagian pintu masuk selebar <span class="eks" data-warnai="(p + 2)"></span> meter yang tidak dipasangi pagar.</p>
+          <p>Tuliskan bentuk aljabar paling sederhana yang menyatakan panjang pagar kawat yang dibutuhkan Pak Budi!</p>
+          </div>
+          <label class="label-jawab" for="jawab-2">Jawabanmu (tulis langkah demi langkah):</label>
+          <textarea class="kotak-jawab" id="jawab-2" rows="6" placeholder="Contoh:&#10;Keliling kebun = ...&#10;Panjang pagar = ...&#10;= ..."></textarea>
+          <div class="soal-tombol">
+            <button class="tombol tombol-terang tanya-soal" data-no="2">Tanya Kak Jihan tentang soal ini</button>
+            <span class="tersimpan" id="simpan-2"></span>
+          </div>
+        </article>
+
+        <article class="kotak soal-literasi muncul-saat-gulir" id="soal-3" data-ringkas="Biaya proyek taman sekolah: A = 4(2a − 3b + 5) − 2(3a − 4b + 7) dalam ratusan ribu rupiah. Tentukan (a) bentuk paling sederhana A, dan (b) total biaya jika a = 3 dan b = −2.">
+          <div class="soal-kepala">
+            <span class="metode-nomor">3</span>
+            <div>
+              <span class="label-indikator">Employing Mathematical Concepts, Facts, and Procedures</span>
+              <p class="catatan">Menggunakan konsep dan prosedur untuk memperoleh solusi · Skor maksimum 6</p>
+            </div>
+          </div>
+          <div class="soal-isi">
+          <p>Dalam sebuah proyek desain taman sekolah, total biaya pemasangan rumput dan batu taman dinyatakan oleh bentuk aljabar</p>
+          <p class="rumus-soal">A = <span class="eks" data-warnai="4(2a − 3b + 5) − 2(3a − 4b + 7)"></span></p>
+          <p>dalam ratusan ribu rupiah, dengan <i>a</i> menyatakan indeks luas lahan dan <i>b</i> menyatakan indeks jenis batu. Bantulah panitia menentukan:</p>
+          <ol type="a">
+            <li>bentuk paling sederhana dari ekspresi biaya A, dan</li>
+            <li>total biaya proyek tersebut jika diketahui nilai a = 3 dan b = −2!</li>
+          </ol>
+          </div>
+          <label class="label-jawab" for="jawab-3">Jawabanmu (tulis langkah demi langkah):</label>
+          <textarea class="kotak-jawab" id="jawab-3" rows="6" placeholder="Contoh:&#10;a. A = ...&#10;   = ...&#10;b. Untuk a = 3 dan b = −2: ..."></textarea>
+          <div class="soal-tombol">
+            <button class="tombol tombol-terang tanya-soal" data-no="3">Tanya Kak Jihan tentang soal ini</button>
+            <span class="tersimpan" id="simpan-3"></span>
+          </div>
+        </article>
+
+        <article class="kotak soal-literasi muncul-saat-gulir" id="soal-4" data-ringkas="Bendahara kelas menghitung sisa kas dengan rumus (5x − 3(2x − 4) + 7) ribu rupiah dan menulis: = 5x − 6x − 12 + 7 = −x − 5. Periksa apakah benar, tunjukkan letak kesalahan, tulis langkah perbaikan, dan beri kesimpulan.">
+          <div class="soal-kepala">
+            <span class="metode-nomor">4</span>
+            <div>
+              <span class="label-indikator">Interpreting, Applying, and Evaluating Mathematical Outcomes</span>
+              <p class="catatan">Menafsirkan dan menilai kewajaran hasil · Skor maksimum 6</p>
+            </div>
+          </div>
+          <div class="soal-isi">
+          <p>Seorang bendahara kelas menghitung sisa anggaran kas dari kegiatan bazar menggunakan rumus <span class="eks" data-warnai="(5x − 3(2x − 4) + 7)"></span> ribu rupiah. Dalam catatannya, ia menuliskan langkah perhitungan sebagai berikut:</p>
+          <div class="catatan-bendahara">
+            <p>= <span class="eks" data-warnai="5x − 6x − 12 + 7"></span></p>
+            <p>= <span class="eks" data-warnai="−x − 5"></span></p>
+          </div>
+          <p>Berdasarkan catatan perhitungan bendahara tersebut, periksalah apakah hasil penyederhanaannya sudah benar! Tunjukkan letak kesalahannya, tuliskan langkah perbaikan yang tepat, dan berikan kesimpulanmu!</p>
+          </div>
+          <label class="label-jawab" for="jawab-4">Jawabanmu (tulis langkah demi langkah):</label>
+          <textarea class="kotak-jawab" id="jawab-4" rows="6" placeholder="Contoh:&#10;Kesalahan bendahara ada di ...&#10;Perbaikan: ...&#10;Kesimpulan: ..."></textarea>
+          <div class="soal-tombol">
+            <button class="tombol tombol-terang tanya-soal" data-no="4">Tanya Kak Jihan tentang soal ini</button>
+            <span class="tersimpan" id="simpan-4"></span>
+          </div>
+        </article>
+
+      <div class="literasi-akhir">
+        <button class="tombol tombol-utama" id="tombol-selesai">Selesai &amp; Lihat Ringkasan</button>
+      </div>
+
+      <div class="kotak ringkasan-literasi" id="ringkasan-literasi" hidden></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>Aljabar Menyenangkan</strong> · Dibuat oleh <strong>Kak Jihan Fithriyyah</strong></p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

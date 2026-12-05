@@ -874,3 +874,89 @@ if (tombolPasang) {
 window.addEventListener("appinstalled", () => {
   if (tombolPasang) tombolPasang.hidden = true;
 });
+
+/* =========================================================
+   13. HALAMAN SOAL LITERASI
+   ========================================================= */
+const halamanLiterasi = document.querySelector(".literasi-wadah");
+
+if (halamanLiterasi) {
+  const inputNama = document.getElementById("nama-literasi");
+  const errorNama = document.getElementById("error-literasi");
+  const kotakJawab = [...document.querySelectorAll(".kotak-jawab")];
+  const ringkasan = document.getElementById("ringkasan-literasi");
+
+  // Ekspresi yang sudah tertulis di soal (untuk dicek oleh chatbot).
+  // Soal 1 & 2 sengaja kosong karena menyusun modelnya adalah bagian yang dinilai.
+  const EKSPRESI = { 3: "4(2a − 3b + 5) − 2(3a − 4b + 7)", 4: "5x − 3(2x − 4) + 7" };
+  const JUDUL = { 1: "Toko A dan Toko B", 2: "kebun Pak Budi", 3: "biaya taman sekolah", 4: "catatan bendahara" };
+
+  const simpan = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const ambil = (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+
+  // Nama & jawaban disimpan otomatis di browser siswa
+  inputNama.value = ambil("namaSiswaAljabar");
+  inputNama.addEventListener("input", () => {
+    simpan("namaSiswaAljabar", inputNama.value.trim());
+    errorNama.textContent = ""; inputNama.classList.remove("error");
+  });
+  kotakJawab.forEach((k, i) => {
+    k.value = ambil(`literasiJawab${i + 1}`);
+    k.addEventListener("input", () => {
+      simpan(`literasiJawab${i + 1}`, k.value);
+      const tanda = document.getElementById(`simpan-${i + 1}`);
+      tanda.textContent = "Tersimpan otomatis";
+      clearTimeout(k._t); k._t = setTimeout(() => (tanda.textContent = ""), 1500);
+    });
+  });
+
+  // Tombol "Tanya Kak Jihan tentang soal ini"
+  document.querySelectorAll(".tanya-soal").forEach((b) => {
+    b.addEventListener("click", () => {
+      const no = Number(b.dataset.no);
+      const kartu = document.getElementById(`soal-${no}`);
+      window.konteksKuis = {
+        literasi: true, nomor: no, tanya: kartu.dataset.ringkas, opsi: [],
+        sudahDijawab: false, jawabanSiswa: kotakJawab[no - 1].value.trim()
+      };
+      if (typeof window.bukaChatKakJihan === "function") {
+        window.bukaChatKakJihan(`Kak, bantu aku mengerjakan Soal Literasi nomor ${no} (${JUDUL[no]}).`, EKSPRESI[no]);
+      }
+    });
+  });
+
+  // Selesai: tampilkan ringkasan jawaban untuk discreenshot / disalin
+  document.getElementById("tombol-selesai").addEventListener("click", () => {
+    const nama = inputNama.value.trim();
+    if (nama.length < 2) {
+      errorNama.textContent = "Tulis namamu dulu, ya.";
+      inputNama.classList.add("error");
+      inputNama.scrollIntoView({ behavior: "smooth", block: "center" });
+      inputNama.focus();
+      return;
+    }
+    const tanggal = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    const indikator = [...document.querySelectorAll(".soal-literasi .label-indikator")].map((e) => e.textContent);
+    let teksSalin = `Soal Literasi Matematika – Aljabar Menyenangkan\nNama: ${nama}\nTanggal: ${tanggal}\n`;
+    let html = `<h2>Ringkasan Jawaban</h2><p>Nama: <b>${nama.replace(/</g, "&lt;")}</b> · Tanggal: ${tanggal}</p>`;
+    kotakJawab.forEach((k, i) => {
+      const isi = k.value.trim();
+      teksSalin += `\nSoal ${i + 1} (${indikator[i]}):\n${isi || "(belum dijawab)"}\n`;
+      html += `<div class="ringkas-item"><b>Soal ${i + 1} · ${indikator[i]}</b>${isi
+        ? `<pre>${isi.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre>`
+        : `<p class="kosong">Belum dijawab</p>`}</div>`;
+    });
+    html += `<div class="soal-tombol" style="justify-content:center;margin-top:18px">
+      <button class="tombol tombol-utama" id="tombol-salin">Salin Jawaban</button>
+      <span class="tersimpan" id="info-salin"></span></div>
+      <p class="catatan" style="text-align:center;margin-top:8px">Screenshot halaman ini atau salin jawabanmu, lalu kirimkan ke guru.</p>`;
+    ringkasan.innerHTML = html;
+    ringkasan.hidden = false;
+    ringkasan.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("tombol-salin").addEventListener("click", async () => {
+      const info = document.getElementById("info-salin");
+      try { await navigator.clipboard.writeText(teksSalin); info.textContent = "Jawaban tersalin. Tempel di WhatsApp atau dokumen."; }
+      catch (e) { info.textContent = "Tidak bisa menyalin otomatis. Silakan screenshot halaman ini."; }
+    });
+  });
+}
