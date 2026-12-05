@@ -172,9 +172,9 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
       jawab: "[TAHAP:1]\nSuku adalah bagian bentuk aljabar yang dipisahkan tanda + atau −.\nBentuk `3x + 2y − 5` punya berapa suku? Sebutkan satu per satu!" },
     { kata: ["suku sejenis", "sejenis itu", "apa itu sejenis"],
       jawab: "[TAHAP:1]\nSuku sejenis adalah suku yang variabel DAN pangkatnya sama persis. Koefisiennya boleh beda.\nApakah `4y` dan `−9y` sejenis? Mengapa?" },
-    { kuat: true, kata: ["tidak sejenis", "gak sejenis", "ga sejenis", "5xy", "beda variabel", "kenapa tidak bisa digabung", "kenapa ga bisa digabung", "kenapa gak bisa digabung", "tidak bisa dijumlah"],
+    { kuat: true, kata: ["tidak sejenis", "gak sejenis", "ga sejenis", "5xy", "beda variabel", "x ditambah y", "x tambah y", "x dan y digabung", "x tidak boleh ditambah y", "x dan y tidak bisa", "kenapa tidak bisa digabung", "kenapa ga bisa digabung", "kenapa gak bisa digabung", "tidak bisa dijumlah"],
       jawab: "[TAHAP:2]\nSuku yang variabelnya berbeda tidak boleh digabung. `3x` dan `2y` seperti 3 apel dan 2 jeruk, tidak bisa jadi 5 \"apel-jeruk\".\nJadi, apakah `3x + 2y` masih bisa disederhanakan lagi?" },
-    { kuat: true, kata: ["x itu 1x", "x saja", "koefisien 1", "koefisiennya satu", "x sama dengan 1x", "tanpa angka"],
+    { kuat: true, kata: ["x itu 1x", "koefisien x itu 1", "kenapa koefisien", "koefisiennya 1", "x saja", "koefisien 1", "koefisiennya satu", "x sama dengan 1x", "tanpa angka"],
       jawab: "[TAHAP:1]\nKalau di depan variabel tidak ada angka, koefisiennya 1. Jadi `x` sama dengan `1x`, dan `−x` sama dengan `−1x`.\nKalau begitu, `6x − x` hasilnya berapa?" },
     { kuat: true, kata: ["pangkat", "kuadrat", "x2", "x²", "x^2"],
       jawab: "[TAHAP:1]\n`x` dan `x^2` tidak sejenis karena pangkatnya berbeda, walaupun hurufnya sama.\nDari `3x^2`, `2x`, dan `−x^2`, mana yang sejenis?" },
@@ -186,7 +186,7 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
       jawab: "[TAHAP:1]\nHuruf dipakai supaya kita bisa menulis aturan umum, walau nilainya belum tahu. Contohnya total harga belanja, keliling kebun, atau uang kas kelas.\nMenurutmu, di mana lagi aljabar bisa dipakai dalam kehidupanmu?" },
 
     // ---------- B. Cara dan metode ----------
-    { kata: ["cara menyederhanakan", "gimana cara", "bagaimana cara", "cara mengerjakan", "langkah menyederhanakan", "caranya gimana"],
+    { kata: ["cara menyederhanakan", "cara mengerjakan soal", "langkah menyederhanakan", "langkah-langkah menyederhanakan", "menyederhanakan bentuk aljabar"],
       jawab: "[TAHAP:1]\nAda 3 langkah utama:\n1. Buka kurung (kalau ada).\n2. Kumpulkan suku sejenis.\n3. Hitung koefisiennya.\nCoba tuliskan soal yang ingin kamu kerjakan, nanti kita kerjakan bersama langkah demi langkah." },
     { kata: ["mengelompokkan", "kelompokkan", "mengumpulkan suku", "kumpulkan suku"],
       jawab: "[TAHAP:2]\nTaruh suku yang sejenis berdekatan, dan tanda di depannya ikut pindah. Contoh: `7x + 2 − 3x` menjadi `(7x − 3x) + 2`.\nSekarang, `7x − 3x` hasilnya berapa?" },
@@ -222,7 +222,7 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
     // ---------- C. Mathematical Literacy dan soal cerita ----------
     { kata: ["soal cerita", "mulai dari mana", "bingung soal cerita"],
       jawab: "[TAHAP:1]\nUntuk soal cerita, mulai dengan membaca pelan-pelan, lalu tulis:\n1. Apa yang diketahui?\n2. Apa yang ditanyakan?\nCoba tuliskan informasi yang diketahui dari soalmu." },
-    { kata: ["mengubah cerita", "membuat model", "model aljabar", "jadi bentuk aljabar", "bikin aljabar", "menulis bentuk aljabar"],
+    { kata: ["mengubah cerita", "membuat model", "model matematika", "bikin model", "dari cerita", "model aljabar", "jadi bentuk aljabar", "bikin aljabar", "menulis bentuk aljabar"],
       jawab: "[TAHAP:2]\nUntuk mengubah cerita menjadi aljabar: beri huruf untuk yang belum diketahui, lalu terjemahkan kata-katanya. \"Membeli 4 kotak berisi (x + 3)\" menjadi `4(x + 3)`. \"Memberikan 5\" berarti dikurangi 5.\nJadi, bentuk aljabarnya apa?" },
     { kata: ["keliling persegi panjang", "keliling"],
       jawab: "[TAHAP:2]\nKeliling persegi panjang = 2 × panjang + 2 × lebar. Kalau panjang dan lebarnya bentuk aljabar, tulis dalam kurung.\nKalau panjang `(2x + 3)` dan lebar `(x − 1)`, bagaimana menuliskan kelilingnya?" },
@@ -236,7 +236,7 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
       jawab: "[TAHAP:3]\nSetelah dapat hasil, kembali ke cerita: hasil itu menyatakan apa? Satuannya apa (rupiah, meter, pensil)? Masuk akal atau tidak?\nCoba tulis kesimpulanmu dalam satu kalimat." },
     { kata: ["lebih murah", "lebih mahal", "membandingkan", "bandingkan", "mana yang lebih"],
       jawab: "[TAHAP:2]\nUntuk membandingkan dua bentuk aljabar, sederhanakan keduanya dulu, lalu kurangkan: A − B. Kalau hasilnya positif, A lebih besar.\nSudah kamu sederhanakan kedua bentuknya?" },
-    { kata: ["kesalahan", "salahnya di mana", "letak kesalahan", "salah dimana", "budi", "bendahara", "sinta"],
+    { kata: ["kesalahan", "salahnya di mana", "letak kesalahan", "salah dimana", "kesalahan budi", "salah budi"],
       jawab: "[TAHAP:3]\nUntuk mencari kesalahan, periksa setiap baris: apakah tanda di setiap perkalian sudah benar? Apakah yang digabung memang suku sejenis?\nBaris mana yang menurutmu mencurigakan?" },
     { kata: ["memberi alasan", "menjelaskan alasan", "kenapa begitu", "alasannya apa"],
       jawab: "[TAHAP:3]\nMenjelaskan alasan itu penting! Gunakan kata \"karena\". Contoh: \"`3x` dan `2y` tidak bisa digabung karena variabelnya berbeda.\"\nCoba jelaskan alasan langkah yang tadi kamu kerjakan." },
@@ -266,13 +266,13 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
       jawab: "[TAHAP:1]\nContoh 6 (keliling taman): panjang `(2x + 3)` meter dan lebar `(x − 1)` meter.\nRumus keliling persegi panjang apa yang kamu ingat?" },
 
     // ---------- D2. Soal Literasi (pre-test/post-test) ----------
-    { kata: ["soal literasi nomor 1", "toko a dan toko b"],
+    { kata: ["soal literasi nomor 1", "toko a dan toko b", "toko a", "toko b", "nomor 1 literasi", "literasi nomor 1", "paket toko"],
       jawab: "[TAHAP:1]\nAyo identifikasi dulu. Paket A berisi 2 kantong, tiap kantong `3x + 2y`, lalu dapat potongan `x − y`.\nBagaimana menuliskan Paket A sebagai satu bentuk aljabar? Setelah itu, coba juga Paket B." },
-    { kata: ["soal literasi nomor 2", "kebun pak budi", "pagar kawat"],
+    { kata: ["soal literasi nomor 2", "kebun pak budi", "pagar kawat", "pak budi", "pagar", "kebun", "nomor 2 literasi", "literasi nomor 2"],
       jawab: "[TAHAP:1]\nPagar dipasang di sekeliling kebun, kecuali di bagian pintu.\nRumus keliling persegi panjang apa yang kamu ingat? Lalu, lebar pintu harus ditambah atau dikurangi?" },
-    { kata: ["soal literasi nomor 3", "taman sekolah"],
+    { kata: ["soal literasi nomor 3", "taman sekolah", "biaya taman", "nomor 3 literasi", "literasi nomor 3"],
       jawab: "[TAHAP:2]\nLangkah pertama: buka kedua kurung dengan sifat distributif. Hati-hati dengan −2 di depan kurung kedua!\nBerapa hasil `−2 × (−4b)`? Tulis hasil penjabaranmu, nanti Kak Jihan cek." },
-    { kata: ["soal literasi nomor 4", "catatan bendahara"],
+    { kata: ["soal literasi nomor 4", "catatan bendahara", "nomor 4 literasi", "literasi nomor 4", "sisa anggaran", "bendahara salah", "bendahara salahnya", "bendahara"],
       jawab: "[TAHAP:1]\nCoba kerjakan sendiri dulu bagian `−3(2x − 4)`, lalu bandingkan dengan catatan bendahara.\nDi baris mana hasilmu berbeda dengan catatan bendahara?" },
 
 
@@ -358,12 +358,15 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
     { kata: ["boleh tanya terus", "batas pertanyaan", "berapa kali tanya", "sampai kapan"],
       jawab: "[TAHAP:1]\nBoleh! Kamu bisa bertanya berapa kali pun, tidak ada batasnya.\nApa pertanyaanmu berikutnya?" },
 
+    { kata: ["materi dari awal", "jelasin materi", "jelaskan materi", "rangkuman materi", "ringkasan materi", "materi hari ini", "materi aljabar", "belajar dari awal", "intinya apa"],
+      jawab: "[TAHAP:1]\nRingkasan materi menyederhanakan bentuk aljabar:\n1. Kenali bagiannya: variabel, koefisien, konstanta, suku.\n2. Suku sejenis = variabel dan pangkatnya sama.\n3. Buka kurung dengan sifat distributif (hati-hati tanda minus).\n4. Kumpulkan suku sejenis, lalu hitung koefisiennya.\nKita mulai dari nomor berapa?" },
+
     // ---------- E. Belajar, perasaan, dan cara pakai ----------
     { kata: ["bingung", "tidak paham", "gak paham", "ga paham", "nggak ngerti", "gak ngerti", "ga ngerti", "tidak mengerti", "susah"], jenis: "umum",
       jawab: "[TAHAP:1]\nTidak apa-apa bingung, itu tanda kamu sedang belajar!\nCoba tulis soalnya, atau ceritakan bagian mana yang membuatmu bingung: membuka kurung, suku sejenis, atau soal cerita?" },
     { id: "jawaban", kata: ["jawabannya", "kasih jawaban", "kasih tau jawaban", "langsung jawab", "jawaban akhir", "kunci jawaban"], jenis: "umum",
       jawab: "[TAHAP:1]\nKak Jihan tidak memberi jawaban langsung, tapi akan menemanimu sampai kamu menemukannya sendiri. Itu jauh lebih berguna untuk ujian nanti!\nTulis soalnya, lalu ceritakan langkah pertama yang terpikir olehmu." },
-    { kata: ["capek", "menyerah", "males", "malas", "lelah"],
+    { kata: ["capek", "pusing", "stres", "menyerah", "males", "malas", "lelah"],
       jawab: "[TAHAP:1]\nBoleh istirahat sebentar, ya. Belajar sedikit-sedikit tetap ada hasilnya.\nKalau sudah siap, mau mulai dari soal yang mudah dulu?" },
     { kata: ["tips", "cara belajar", "biar jago", "supaya pintar", "agar paham"],
       jawab: "[TAHAP:3]\nTips belajar aljabar:\n1. Kenali suku sejenis lewat warnanya.\n2. Hati-hati dengan tanda minus.\n3. Selalu cek jawaban dengan x = 1.\nTips mana yang mau kamu latih dulu?" },
@@ -454,6 +457,17 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
     const ADA_MATERI = /aljabar|suku|variabel|koefisien|konstanta|kurung|soal|rumus|matematika|x|y/i;
     if (!isCek && DI_LUAR.test(teks) && !(ADA_MATERI.test(teks.replace(DI_LUAR, "")) && /aljabar|suku|soal|rumus/i.test(teks))) {
       return "[TAHAP:1]\nWah, itu menarik, tapi Kak Jihan khusus menemani belajar aljabar.\nYuk kembali belajar! Mau bahas suku sejenis, membuka kurung, atau soal cerita?";
+    }
+
+    // --- "Apakah 3x dan 5x sejenis?" → diperiksa sungguhan ---
+    const tanyaSejenis = teks.replace(/[−–]/g, "-").match(/(-?\d*[a-z]+(?:\^?\d)?)\s+(?:dan|dengan|sama)\s+(-?\d*[a-z]+(?:\^?\d)?)\s+(?:itu\s+)?sejenis/i);
+    if (tanyaSejenis && !/^(apakah|kalau|apa)$/i.test(tanyaSejenis[1])) {
+      const bagianHuruf = (u) => u.toLowerCase().replace(/^-?\d*/, "").replace(/\^/g, "").split("").sort().join("");
+      const [a, bb] = [tanyaSejenis[1], tanyaSejenis[2]];
+      const sama = bagianHuruf(a) === bagianHuruf(bb) && bagianHuruf(a) !== "";
+      return sama
+        ? "[TAHAP:1]\nYa, " + tulis(a) + " dan " + tulis(bb) + " sejenis, karena variabel dan pangkatnya sama. Koefisiennya boleh berbeda.\nKalau digabung, " + tulis(a) + " dan " + tulis(bb) + " menjadi berapa?"
+        : "[TAHAP:1]\nTidak, " + tulis(a) + " dan " + tulis(bb) + " tidak sejenis, karena variabel atau pangkatnya berbeda. Jadi keduanya tidak boleh digabung.\nCoba sebutkan satu suku yang sejenis dengan " + tulis(a) + "!";
     }
 
     // --- Pertanyaan umum dijawab dari bank bimbingan ---
