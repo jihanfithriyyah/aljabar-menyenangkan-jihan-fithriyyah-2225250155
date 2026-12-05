@@ -47,6 +47,7 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
         <button data-cepat="mulai">Aku bingung mulai dari mana</button>
         <button data-cepat="petunjuk">Minta petunjuk</button>
         <button data-cepat="cek">Cek langkahku</button>
+        <button data-cepat="ide">Ide pertanyaan</button>
       </div>
       <form class="cb-form">
         <textarea rows="1" maxlength="600" placeholder="Tulis pertanyaan atau langkahmu…"></textarea>
@@ -274,6 +275,89 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
     { kata: ["soal literasi nomor 4", "catatan bendahara"],
       jawab: "[TAHAP:1]\nCoba kerjakan sendiri dulu bagian `−3(2x − 4)`, lalu bandingkan dengan catatan bendahara.\nDi baris mana hasilmu berbeda dengan catatan bendahara?" },
 
+
+    // ---------- F. Tentang website ----------
+    { kata: ["halaman apa saja", "isi website", "menu apa", "website ini", "web ini", "aplikasi ini", "fitur"],
+      jawab: "[TAHAP:1]\nWebsite ini punya 6 halaman:\n1. **Beranda**\n2. **Kenalan Aljabar** (istilah dasar dan game suku sejenis)\n3. **Metode** (5 cara menyederhanakan)\n4. **Contoh Soal** (6 contoh dengan pembahasan bertahap)\n5. **Kuis** (10 soal dengan nilai otomatis)\n6. **Soal Literasi** (4 soal uraian)\nKamu mau mulai dari halaman mana?" },
+    { kata: ["urutan belajar", "mulai belajar dari mana", "harus mulai dari", "belajar dari mana"],
+      jawab: "[TAHAP:1]\nUrutan yang disarankan: Kenalan Aljabar → Metode → Contoh Soal → Kuis → Soal Literasi.\nSudah sampai halaman mana kamu sekarang?" },
+    { kata: ["halaman kenalan", "kenalan aljabar"],
+      jawab: "[TAHAP:1]\nHalaman **Kenalan Aljabar** menjelaskan variabel, koefisien, konstanta, dan suku. Ada juga game \"Tangkap Suku Sejenis\".\nSudah coba game-nya? Berapa skormu?" },
+    { kata: ["halaman metode", "metode apa saja", "ada berapa metode", "lima metode", "5 metode"],
+      jawab: "[TAHAP:2]\nHalaman **Metode** berisi 5 cara: mengelompokkan suku sejenis, sifat distributif, tanda negatif di depan kurung, ubin aljabar, dan cara bersusun.\nMetode mana yang menurutmu paling mudah?" },
+    { kata: ["soal literasi", "halaman literasi", "soal uraian"], jenis: "umum",
+      jawab: "[TAHAP:1]\nHalaman **Soal Literasi** berisi 4 soal cerita untuk melatih Reasoning, Formulating, Employing, dan Interpreting. Jawabanmu tersimpan otomatis.\nKalau buntu, klik \"Tanya Kak Jihan tentang soal ini\" di bawah soalnya. Mau mulai dari soal nomor berapa?" },
+    { kata: ["arti warna", "berwarna", "warna biru", "warna oranye", "warna hijau", "kenapa berwarna", "warnanya"],
+      jawab: "[TAHAP:1]\nWarna menandai suku sejenis: suku x **biru**, suku y **oranye**, konstanta **hijau**, dan variabel lain **merah muda**. Yang warnanya sama boleh digabung.\nDi `4x + 3 − x + 5`, suku mana yang warnanya sama?" },
+    { kata: ["pasang aplikasi", "install", "instal", "di hp", "layar utama"],
+      jawab: "[TAHAP:1]\nWebsite ini bisa dipasang seperti aplikasi. Di Chrome HP, ketuk menu ⋮ lalu pilih **Instal aplikasi** atau **Tambahkan ke layar utama**.\nSetelah terpasang, mau lanjut belajar materi apa?" },
+    { kata: ["nilai", "skor", "hasil kuis"], jenis: "umum",
+      jawab: "[TAHAP:3]\nNilai kuis muncul otomatis di akhir, lengkap dengan skor tiap indikator dan pembahasan setiap soal.\nIndikator mana yang skormu paling rendah? Kita latih bagian itu, yuk!" },
+    { kata: ["jawaban hilang", "tersimpan", "menyimpan jawaban", "simpan jawaban"],
+      jawab: "[TAHAP:1]\nDi halaman Soal Literasi, jawabanmu tersimpan otomatis di browser ini. Setelah selesai, klik **Selesai & Lihat Ringkasan** lalu **Salin Jawaban** untuk dikirim ke guru.\nAda soal yang masih mau kamu kerjakan?" },
+
+    // ---------- G. Wawasan dan konsep tambahan ----------
+    { kata: ["sejarah aljabar", "asal aljabar", "penemu aljabar", "al-khwarizmi", "al khwarizmi", "siapa yang menemukan"],
+      jawab: "[TAHAP:1]\nKata \"aljabar\" berasal dari buku karya **Al-Khwarizmi**, ilmuwan Muslim dari Baghdad sekitar abad ke-9. Kata *al-jabr* artinya \"menyatukan bagian yang terpisah\", mirip dengan mengumpulkan suku sejenis!\nMenurutmu, apa hubungan arti kata itu dengan menyederhanakan bentuk aljabar?" },
+    { kata: ["contoh dalam kehidupan", "kehidupan sehari-hari", "sehari hari", "contoh nyata", "dipakai di mana"],
+      jawab: "[TAHAP:1]\nAljabar dipakai saat menghitung total belanja (`3x + 2y`), keliling kebun, uang kas kelas, atau tarif ojek per kilometer.\nCoba pikirkan satu kegiatanmu sehari-hari. Bisakah kamu menuliskannya dengan huruf?" },
+    { kata: ["persamaan", "beda bentuk aljabar", "bentuk aljabar dan persamaan", "tanda sama dengan"],
+      jawab: "[TAHAP:1]\n**Bentuk aljabar** tidak punya tanda \"=\", misalnya `3x + 5`. **Persamaan** punya tanda \"=\", misalnya `3x + 5 = 11`, dan bisa dicari nilai x-nya.\nYang kita pelajari di sini adalah menyederhanakan bentuk aljabar. Apakah `2x + 3 = 9` termasuk bentuk aljabar atau persamaan?" },
+    { kata: ["suku satu", "suku dua", "suku tiga", "monomial", "binomial", "trinomial", "suku banyak"],
+      jawab: "[TAHAP:1]\nBentuk aljabar diberi nama menurut banyak sukunya: suku satu (`5x`), suku dua (`3x + 2`), suku tiga (`x + 2y − 4`).\nBentuk `4a − 2b + 7 − c` termasuk suku berapa?" },
+    { kata: ["x kali x", "x × x", "x dikali x", "perkalian variabel"],
+      jawab: "[TAHAP:2]\n`x + x = 2x` (penjumlahan), tetapi `x × x = x^2` (perkalian). Jangan tertukar!\nBerapa hasil `y + y + y`? Lalu berapa `y × y`?" },
+    { kata: ["faktor", "memfaktorkan", "faktorkan"],
+      jawab: "[TAHAP:2]\nMemfaktorkan adalah kebalikan dari distributif. Contoh: `6x + 9` bisa ditulis `3(2x + 3)` karena 3 adalah faktor bersama.\nFaktor bersama dari `4x + 8` adalah berapa?" },
+    { kata: ["tanda kurung", "fungsi kurung", "kenapa ada kurung", "kurung itu"],
+      jawab: "[TAHAP:1]\nKurung menandakan beberapa suku dianggap satu kelompok. Angka di depan kurung berlaku untuk SEMUA suku di dalamnya.\nPada `3(x + 2)`, berapa kali `x` dan berapa kali `2`?" },
+    { kata: ["negatif di depan x", "-x itu", "−x itu", "minus x"],
+      jawab: "[TAHAP:1]\n`−x` artinya `−1 × x`, jadi koefisiennya −1.\nKalau begitu, `5x − x` sama dengan `5x + (−1x)`. Hasilnya berapa?" },
+    { kata: ["susah aljabar", "aljabar susah", "kenapa sulit", "kenapa susah", "aljabar sulit", "takut matematika"],
+      jawab: "[TAHAP:1]\nWajar kalau aljabar terasa sulit di awal, karena kita belajar berpikir dengan huruf. Kuncinya: kerjakan satu langkah kecil setiap kali.\nBagian mana yang paling membuatmu ragu? Kita mulai dari situ." },
+    { kata: ["ujian", "ulangan", "persiapan tes", "pre-test", "post-test", "pretest", "posttest"],
+      jawab: "[TAHAP:3]\nUntuk persiapan tes: pahami suku sejenis, latih membuka kurung (terutama tanda minus), lalu biasakan menulis langkah dan kesimpulan.\nMau Kak Jihan beri soal latihan sekarang? Ketik **beri aku soal latihan**." },
+    { kata: ["rmt", "rigorous", "tahap 1 2 3", "angka 1 2 3", "tahapan berpikir"],
+      jawab: "[TAHAP:1]\nAngka 1–2–3 di atas chat menunjukkan tahapan berpikirmu:\n1. Membangun alat berpikir (memahami soal)\n2. Membangun konsep (mengerjakan langkah)\n3. Menerapkan dan merefleksi (memeriksa dan menyimpulkan)\nSekarang kamu ingin berlatih di tahap mana?" },
+
+    // ---------- H. Topik tambahan ----------
+    { kata: ["nilai kuisku jelek", "nilai kuisku", "skor kuis", "nilaiku jelek", "nilai jelek", "kuisku jelek", "dapat nilai"],
+      jawab: "[TAHAP:3]\nNilai bukan akhir, tapi petunjuk bagian mana yang perlu dilatih. Di layar hasil kuis ada skor per indikator dan pembahasan setiap soal.\nIndikator mana yang skornya paling rendah?" },
+    { kata: ["siapa kak jihan", "siapa pembuat", "yang buat website", "pembuat web"],
+      jawab: "[TAHAP:1]\nWebsite ini dibuat oleh Kak Jihan Fithriyyah, mahasiswa Pendidikan Matematika, untuk membantu siswa kelas VIII belajar aljabar.\nAda materi yang ingin kamu tanyakan?" },
+    { kata: ["komutatif", "asosiatif", "sifat pertukaran", "sifat pengelompokan", "urutan boleh ditukar"],
+      jawab: "[TAHAP:2]\nSifat komutatif: urutan penjumlahan boleh ditukar, `3x + 2 = 2 + 3x`. Sifat asosiatif: pengelompokan boleh diubah. Karena itu suku sejenis boleh kita kumpulkan.\nApakah `5 − x` sama dengan `x − 5`? Mengapa?" },
+    { kata: ["lebihnya dari", "kurangnya dari", "dua kali", "tiga kali", "setengah dari", "menerjemahkan kalimat", "kalimat ke aljabar"],
+      jawab: "[TAHAP:2]\nKamus kecil: \"5 lebihnya dari x\" = `x + 5`, \"3 kurangnya dari x\" = `x − 3`, \"dua kali x\" = `2x`.\nBagaimana menulis \"4 kurangnya dari tiga kali y\"?" },
+    { kata: ["2x sama dengan x2", "x2 atau 2x", "angka di depan atau belakang", "penulisan aljabar", "aturan menulis"],
+      jawab: "[TAHAP:1]\nKoefisien selalu ditulis di depan variabel: `2x`, bukan x2. Tanda kali antara angka dan huruf biasanya tidak ditulis.\nBagaimana cara menulis \"y dikali 7\" dalam aljabar?" },
+    { kata: ["bilangan bulat", "operasi bilangan negatif", "tambah negatif", "kurang negatif", "minus tambah minus"],
+      jawab: "[TAHAP:1]\nAturan bilangan bulat dipakai saat menghitung koefisien. Contoh: −3 + 5 = 2, dan −3 − 5 = −8.\nKalau `−2x − 4x`, koefisiennya −2 − 4 = berapa?" },
+    { kata: ["urutan operasi", "kerjakan dulu", "kali dulu atau tambah", "kabataku", "mana yang duluan"],
+      jawab: "[TAHAP:2]\nUrutan operasi: kerjakan yang di dalam kurung dulu, lalu perkalian/pembagian, baru penjumlahan/pengurangan. Pada aljabar, kurung dibuka dengan sifat distributif.\nPada `2 + 3(x − 1)`, bagian mana yang dikerjakan lebih dulu?" },
+    { kata: ["kali kurung dengan kurung", "perkalian dua suku", "(x + 2)(x + 3)", "kurung dikali kurung", "perkalian bentuk aljabar"],
+      jawab: "[TAHAP:2]\nUntuk mengalikan dua kurung, kalikan setiap suku di kurung pertama dengan setiap suku di kurung kedua. Contoh: `(x + 2)(x + 3)` = x·x + x·3 + 2·x + 2·3.\nSetelah itu, suku mana yang sejenis?" },
+    { kata: ["kenapa minus jadi plus", "kenapa negatif kali negatif positif", "alasan minus kali minus"],
+      jawab: "[TAHAP:3]\nBayangkan \"minus\" sebagai \"kebalikan\". Kebalikan dari kebalikan berarti kembali ke semula, jadi negatif × negatif = positif. Contoh: tidak \"tidak suka\" = suka.\nBisakah kamu memberi contoh lain dari kalimat sehari-hari?" },
+    { kata: ["manfaat belajar", "buat apa belajar", "kenapa harus belajar", "penting gak", "penting tidak"],
+      jawab: "[TAHAP:1]\nBelajar aljabar melatih berpikir runtut, teliti, dan logis. Kemampuan ini berguna untuk pelajaran lain, mengatur uang, sampai pekerjaan di masa depan.\nMenurutmu, kemampuan apa yang paling kamu butuhkan?" },
+    { kata: ["teliti", "sering salah hitung", "ceroboh", "salah tanda terus"],
+      jawab: "[TAHAP:3]\nSupaya teliti: tulis satu langkah per baris, beri warna atau garis bawah pada suku sejenis, dan cek tanda setiap membuka kurung.\nKesalahan apa yang paling sering kamu lakukan?" },
+    { kata: ["lupa rumus", "susah hafal", "cara mengingat", "gampang lupa"],
+      jawab: "[TAHAP:3]\nAljabar tidak perlu banyak hafalan, cukup pahami alasannya. Kalau tahu mengapa angka di depan kurung dikalikan ke semua suku, kamu tidak akan lupa.\nKonsep mana yang ingin kamu pahami alasannya?" },
+    { kata: ["huruf apa saja", "boleh pakai huruf lain", "selain x", "huruf a b", "variabel lain"],
+      jawab: "[TAHAP:1]\nVariabel boleh huruf apa saja, misalnya a, b, p, atau n. Biasanya dipilih huruf yang mudah diingat, misalnya h untuk harga atau p untuk panjang.\nKalau kamu memodelkan banyak pensil, huruf apa yang akan kamu pakai?" },
+    { kata: ["konstanta negatif", "angka negatif sendiri", "suku negatif"],
+      jawab: "[TAHAP:1]\nTanda di depan suku adalah milik suku itu. Pada `3x − 7`, konstantanya −7, bukan 7.\nPada `−2y + 5 − 9`, apa saja konstantanya?" },
+    { kata: ["pecahan", "koefisien pecahan", "setengah x", "1/2"],
+      jawab: "[TAHAP:2]\nKoefisien boleh berupa pecahan, misalnya `1/2 x`. Cara menggabungnya sama: jumlahkan koefisiennya. `1/2 x + 1/2 x = x`.\nBerapa hasil `3/4 x − 1/4 x`?" },
+    { kata: ["desimal", "koma"],
+      jawab: "[TAHAP:2]\nKoefisien desimal digabung seperti biasa: `1,5x + 2,5x = 4x`.\nBerapa hasil `0,5y + 1,2y`?" },
+    { kata: ["chatbot", "kamu ai", "kamu robot", "kamu manusia", "pakai ai"],
+      jawab: "[TAHAP:1]\nAku chatbot asisten belajar. Aku tidak memberi jawaban langsung, tapi membimbingmu berpikir langkah demi langkah.\nAda bagian materi yang ingin kita bahas sekarang?" },
+    { kata: ["boleh tanya terus", "batas pertanyaan", "berapa kali tanya", "sampai kapan"],
+      jawab: "[TAHAP:1]\nBoleh! Kamu bisa bertanya berapa kali pun, tidak ada batasnya.\nApa pertanyaanmu berikutnya?" },
+
     // ---------- E. Belajar, perasaan, dan cara pakai ----------
     { kata: ["bingung", "tidak paham", "gak paham", "ga paham", "nggak ngerti", "gak ngerti", "ga ngerti", "tidak mengerti", "susah"], jenis: "umum",
       jawab: "[TAHAP:1]\nTidak apa-apa bingung, itu tanda kamu sedang belajar!\nCoba tulis soalnya, atau ceritakan bagian mana yang membuatmu bingung: membuka kurung, suku sejenis, atau soal cerita?" },
@@ -297,12 +381,21 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
     return " " + t.toLowerCase().replace(/[−–]/g, "-").replace(/\s+/g, " ") + " ";
   }
 
+  const KATA_UMUM = new Set(["yang", "itu", "apa", "kak", "dong", "gimana", "bagaimana", "cara", "aku", "saya", "kalau", "dan", "atau", "ini", "ada", "jadi", "buat", "untuk", "dengan", "bisa", "tidak", "gak", "nggak", "kenapa", "mengapa"]);
+  const pecahKata = (t) => t.split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !KATA_UMUM.has(w));
+
   function cariBank(teks) {
     const t = rapikanTeks(teks);
+    const kataSiswa = pecahKata(t);
     let terbaik = null, skorTerbaik = 0;
     BANK.forEach((item) => {
       let skor = 0;
       item.kata.forEach((k) => { if (t.includes(k)) skor += k.length + 10; });
+      // cadangan: kata penting yang mirip (misal "koefisiennya" ~ "koefisien")
+      if (!skor) {
+        const kunci = new Set(item.kata.flatMap(pecahKata));
+        kataSiswa.forEach((w) => { for (const k of kunci) { if (w.startsWith(k) || k.startsWith(w)) { skor += 4; break; } } });
+      }
       if (skor > skorTerbaik) { skorTerbaik = skor; terbaik = item; }
     });
     return terbaik ? Object.assign({ skor: skorTerbaik }, terbaik) : null;
@@ -341,6 +434,27 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
     const isCek = /^Tolong cek langkahku:/i.test(teks);
     const tombolCepat = /^Aku (bingung mau mulai|minta petunjuk)/i.test(teks);
     const sedangKuis = window.konteksKuis && !window.konteksKuis.sudahDijawab;
+
+    // --- Minta soal latihan: dibuat acak, lalu dibimbing dan dicek ---
+    if (/soal latihan|latihan soal|kasih soal|beri soal|berikan soal|minta soal|soal lagi|latihan lagi/i.test(teks)) {
+      const acak = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+      const p = acak(2, 5), q = acak(1, 6), r = acak(2, 4), t = acak(1, 5), u = acak(1, 9);
+      const pilihan = [
+        `${p}x + ${q} − ${r}x + ${u}`,
+        `${p}(x + ${q}) − ${r}x`,
+        `${p}x − ${r}(x − ${t}) + ${u}`,
+        `${p}(2x + ${q}y) − ${r}(x − y)`
+      ];
+      soalDemo = pilihan[acak(0, pilihan.length - 1)]; tahapDemo = 1; levelBantuan = 0;
+      return "[TAHAP:1]\nIni soal latihan untukmu: sederhanakan " + tulis(soalDemo) + ".\nTulis langkah pertamamu, nanti Kak Jihan cek. Apa yang kamu kerjakan lebih dulu?";
+    }
+
+    // --- Pertanyaan di luar materi diarahkan kembali dengan sopan ---
+    const DI_LUAR = /\b(game|film|lagu|musik|makan|resep|pacar|bola|anime|drakor|tiktok|youtube|instagram|cuaca|planet|artis|presiden|hewan|kucing|liburan)\b/i;
+    const ADA_MATERI = /aljabar|suku|variabel|koefisien|konstanta|kurung|soal|rumus|matematika|x|y/i;
+    if (!isCek && DI_LUAR.test(teks) && !(ADA_MATERI.test(teks.replace(DI_LUAR, "")) && /aljabar|suku|soal|rumus/i.test(teks))) {
+      return "[TAHAP:1]\nWah, itu menarik, tapi Kak Jihan khusus menemani belajar aljabar.\nYuk kembali belajar! Mau bahas suku sejenis, membuka kurung, atau soal cerita?";
+    }
 
     // --- Pertanyaan umum dijawab dari bank bimbingan ---
     if (!isCek && !tombolCepat) {
@@ -387,7 +501,10 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
 
     // --- Bimbingan bertahap sesuai level bantuan ---
     if (!soalDemo) {
-      return "[TAHAP:1]\nTulis dulu soal yang ingin kamu kerjakan, misalnya " + tulis("5x − 3(2x − 4) + 7") + ".\nKak Jihan akan membimbingmu langkah demi langkah.";
+      if (/\b(game|main game|film|lagu|musik|makan|pacar|bola|anime|drakor|tiktok|youtube|instagram|cuaca)\b/i.test(teks)) {
+        return "[TAHAP:1]\nWah, itu menarik, tapi Kak Jihan khusus menemani belajar aljabar.\nYuk kembali belajar! Mau bahas suku sejenis, membuka kurung, atau soal cerita?";
+      }
+      return "[TAHAP:1]\nPertanyaan menarik! Kak Jihan paling bisa membantu soal materi aljabar dan website ini, misalnya:\n• apa itu suku sejenis?\n• sejarah aljabar\n• contoh aljabar dalam kehidupan sehari-hari\n• halaman apa saja di website ini?\n• beri aku soal latihan\nKlik **Ide pertanyaan** untuk melihat pilihan lain, atau tulis soal yang ingin kamu kerjakan.";
     }
     tahapDemo++;
     const lvl = levelBantuan;
@@ -469,7 +586,26 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
     }
   };
 
+  const IDE = ["Apa itu suku sejenis?", "Sejarah aljabar", "Contoh aljabar dalam kehidupan sehari-hari",
+    "Beda bentuk aljabar dan persamaan", "Halaman apa saja di website ini?", "Arti warna pada suku",
+    "Cara membuka kurung", "Kenapa minus kali minus jadi plus?", "Soal cerita mulai dari mana?",
+    "Arti angka 1-2-3 di atas chat", "Beri aku soal latihan", "Tips persiapan ulangan"];
+  function tampilIde() {
+    const el = tambahPesan("assistant", "Pilih salah satu pertanyaan ini, atau tulis pertanyaanmu sendiri:");
+    const grup = document.createElement("div");
+    grup.className = "cb-ide";
+    IDE.forEach((q) => {
+      const t = document.createElement("button");
+      t.type = "button"; t.textContent = q;
+      t.addEventListener("click", () => kirim(q));
+      grup.appendChild(t);
+    });
+    el.appendChild(grup);
+    isi.scrollTop = isi.scrollHeight;
+  }
+
   wadah.querySelectorAll("[data-cepat]").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.cepat === "ide") { tampilIde(); return; }
     const pesan = PESAN_CEPAT[b.dataset.cepat]();
     if (pesan) kirim(pesan);
   }));
@@ -481,7 +617,7 @@ const API_CHAT = location.hostname.endsWith("github.io") && ALAMAT_NETLIFY
     if (!isi.children.length) {
       const nama = namaSiswa().split(" ")[0];
       tambahPesan("assistant",
-        `Halo${nama ? ", " + nama : ""}! Aku Kak Jihan. Aku tidak akan langsung memberi jawaban, tapi aku akan menemanimu berpikir langkah demi langkah.\n\nTulis soal atau bagian yang membuatmu bingung, ya!`);
+        `Halo${nama ? ", " + nama : ""}! Aku Kak Jihan. Aku tidak akan langsung memberi jawaban, tapi aku akan menemanimu berpikir langkah demi langkah.\n\nKamu boleh bertanya apa saja tentang materi aljabar dan website ini, atau tulis soal yang ingin kamu kerjakan. Klik **Ide pertanyaan** kalau bingung mau tanya apa.`);
       aturTahap(1);
     }
     kolom.focus();

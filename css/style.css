@@ -747,3 +747,7 @@ footer strong { color: var(--putih); }
 .ringkasan-literasi .ringkas-item { padding: 12px 16px; border-radius: 12px; background: var(--latar); margin-top: 12px; }
 .ringkasan-literasi pre { white-space: pre-wrap; font-family: inherit; margin-top: 6px; }
 .ringkasan-literasi .kosong { color: #b42323; font-style: italic; }
+
+.cb-ide { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cb-ide button { border: 1px solid var(--ungu-muda); background: var(--ungu-pucat); color: var(--ungu-tua); border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 0.78rem; cursor: pointer; text-align: left; }
+.cb-ide button:hover { background: var(--ungu); color: var(--putih); }
