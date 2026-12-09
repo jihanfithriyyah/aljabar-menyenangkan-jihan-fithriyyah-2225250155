@@ -1048,4 +1048,21 @@ describe("F. API Reliability, Vercel, Neon PostgreSQL, and Quiz Security (43 cas
       else process.env.DATABASE_URL = prevDb;
     }
   });
+
+  it("VERCEL-1: .vercelignore excludes /server.js from Vercel runtime while preserving /api/chat.js, scripts/, and database/README.md", () => {
+    const vi = fs.readFileSync(path.join(__dirname, "..", ".vercelignore"), "utf8")
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    assert.ok(vi.includes("/server.js"));
+    assert.ok(vi.includes("/README.md"));
+    assert.ok(!vi.includes("README.md"));
+    assert.ok(!vi.includes("scripts/"));
+    assert.ok(!vi.includes("database/"));
+
+    const vj = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "vercel.json"), "utf8"));
+    assert.ok(vj.functions && vj.functions["api/chat.js"]);
+    const vercelChatHandler = require("../api/chat");
+    assert.equal(typeof vercelChatHandler, "function");
+  });
 });

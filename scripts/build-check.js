@@ -11,8 +11,9 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
+const IS_VERCEL_BUILD = process.env.VERCEL === "1" || Boolean(process.env.VERCEL_ENV);
 
-const REQUIRED_FILES = [
+const BASE_REQUIRED_FILES = [
   "index.html",
   "kenalan.html",
   "metode.html",
@@ -26,7 +27,6 @@ const REQUIRED_FILES = [
   "service-worker.js",
   "vercel.json",
   ".vercelignore",
-  "server.js",
   "api/chat.js",
   "api/_lib/env-loader.js",
   "api/_lib/db.js",
@@ -46,8 +46,11 @@ const REQUIRED_FILES = [
   "scripts/db-check.js"
 ];
 
-const JS_FILES = [
-  "server.js",
+const REQUIRED_FILES = IS_VERCEL_BUILD
+  ? BASE_REQUIRED_FILES
+  : [...BASE_REQUIRED_FILES, "server.js"];
+
+const BASE_JS_FILES = [
   "service-worker.js",
   "api/chat.js",
   "api/_lib/env-loader.js",
@@ -68,6 +71,10 @@ const JS_FILES = [
   "scripts/db-check.js",
   "scripts/build-check.js"
 ];
+
+const JS_FILES = IS_VERCEL_BUILD
+  ? BASE_JS_FILES
+  : ["server.js", ...BASE_JS_FILES];
 
 const FRONTEND_FILES = [
   "index.html",
@@ -154,10 +161,15 @@ for (const rel of FRONTEND_FILES) {
   }
 }
 
-// 6. Verify .gitignore ignores .env
+// 6. Verify .gitignore ignores .env and .vercelignore excludes local-only /server.js
 const gitignore = fs.readFileSync(path.join(ROOT, ".gitignore"), "utf8");
 if (!/^\s*\.env\s*$/m.test(gitignore)) {
   console.error("[FAIL] .gitignore tidak mengabaikan .env");
+  failed = true;
+}
+const vercelignore = fs.readFileSync(path.join(ROOT, ".vercelignore"), "utf8");
+if (!/^\s*\/?server\.js\s*$/m.test(vercelignore)) {
+  console.error("[FAIL] .vercelignore harus mengecualikan /server.js agar Vercel tidak menjadikannya entrypoint production");
   failed = true;
 }
 
