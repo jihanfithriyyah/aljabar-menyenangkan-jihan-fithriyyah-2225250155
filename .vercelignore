@@ -5,5 +5,5 @@
 .vercel
 netlify/
 tests/
-README.md
+/README.md
 *.zip
