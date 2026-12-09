@@ -117,3 +117,7 @@ module.exports = async function handler(req, res) {
     res.end(JSON.stringify({ error: "Terjadi kesalahan di server." }));
   }
 };
+
+module.exports.config = {
+  maxDuration: 25
+};

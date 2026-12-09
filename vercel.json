@@ -1,10 +1,19 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-  "functions": {
-    "api/chat.js": {
-      "maxDuration": 25
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    },
+    {
+      "src": "api/chat.js",
+      "use": "@vercel/node"
     }
-  },
+  ],
   "routes": [
     {
       "src": "^/(?:database|tests|scripts|netlify|api/_lib)(?:/.*)?$",
@@ -38,6 +47,17 @@
         "Referrer-Policy": "strict-origin-when-cross-origin"
       },
       "continue": true
+    },
+    {
+      "src": "^/api/chat/?$",
+      "dest": "/api/chat.js"
+    },
+    {
+      "src": "^/api(?:/.*)?$",
+      "status": 403
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }

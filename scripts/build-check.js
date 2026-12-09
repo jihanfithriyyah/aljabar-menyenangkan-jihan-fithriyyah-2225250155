@@ -43,7 +43,8 @@ const BASE_REQUIRED_FILES = [
   "database/migrations/001_initial_schema.sql",
   "database/README.md",
   "scripts/db-migrate.js",
-  "scripts/db-check.js"
+  "scripts/db-check.js",
+  "scripts/vercel-build.js"
 ];
 
 const REQUIRED_FILES = IS_VERCEL_BUILD
@@ -69,6 +70,7 @@ const BASE_JS_FILES = [
   "js/chatbot.js",
   "scripts/db-migrate.js",
   "scripts/db-check.js",
+  "scripts/vercel-build.js",
   "scripts/build-check.js"
 ];
 
@@ -173,9 +175,24 @@ if (!/^\s*\/?server\.js\s*$/m.test(vercelignore)) {
   failed = true;
 }
 
-// 7. Verify vercel.json parses cleanly
+// 7. Verify vercel.json explicit builds + routes (static dist + api/chat.js)
 try {
-  JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
+  const vj = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
+  if (!Array.isArray(vj.builds) || vj.functions) {
+    console.error("[FAIL] vercel.json harus memakai explicit 'builds' tanpa 'functions' yang saling bertentangan.");
+    failed = true;
+  } else {
+    const hasStaticBuild = vj.builds.some(
+      (b) => b.src === "package.json" && b.use === "@vercel/static-build" && b.config?.distDir === "dist"
+    );
+    const hasApiChat = vj.builds.some(
+      (b) => b.src === "api/chat.js" && b.use === "@vercel/node"
+    );
+    if (!hasStaticBuild || !hasApiChat) {
+      console.error("[FAIL] vercel.json builds harus mendefinisikan @vercel/static-build (distDir: dist) dan api/chat.js (@vercel/node).");
+      failed = true;
+    }
+  }
 } catch (err) {
   console.error("[FAIL] vercel.json tidak valid:", err.message);
   failed = true;

@@ -3,6 +3,7 @@
 .git
 .netlify
 .vercel
+dist/
 netlify/
 tests/
 /server.js

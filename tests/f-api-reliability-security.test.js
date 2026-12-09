@@ -1049,20 +1049,48 @@ describe("F. API Reliability, Vercel, Neon PostgreSQL, and Quiz Security (43 cas
     }
   });
 
-  it("VERCEL-1: .vercelignore excludes /server.js from Vercel runtime while preserving /api/chat.js, scripts/, and database/README.md", () => {
+  it("VERCEL-1: .vercelignore excludes /server.js while vercel.json configures explicit @vercel/static-build and api/chat.js @vercel/node", () => {
     const vi = fs.readFileSync(path.join(__dirname, "..", ".vercelignore"), "utf8")
       .split(/\r?\n/)
       .map((l) => l.trim())
       .filter(Boolean);
     assert.ok(vi.includes("/server.js"));
     assert.ok(vi.includes("/README.md"));
+    assert.ok(vi.includes("dist/"));
     assert.ok(!vi.includes("README.md"));
     assert.ok(!vi.includes("scripts/"));
     assert.ok(!vi.includes("database/"));
 
     const vj = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "vercel.json"), "utf8"));
-    assert.ok(vj.functions && vj.functions["api/chat.js"]);
+    assert.equal(vj.functions, undefined);
+    assert.ok(Array.isArray(vj.builds));
+    assert.ok(vj.builds.some((b) => b.src === "package.json" && b.use === "@vercel/static-build" && b.config?.distDir === "dist"));
+    assert.ok(vj.builds.some((b) => b.src === "api/chat.js" && b.use === "@vercel/node"));
+    assert.ok(vj.routes.some((r) => r.dest === "/api/chat.js"));
+    assert.ok(vj.routes.some((r) => r.status === 403 && /api\/_lib/.test(r.src)));
+
     const vercelChatHandler = require("../api/chat");
     assert.equal(typeof vercelChatHandler, "function");
+    assert.equal(vercelChatHandler.config?.maxDuration, 25);
+  });
+
+  it("VERCEL-2: vercel-build script outputs static frontend pages/assets to dist/ without leaking backend or secrets", () => {
+    const { buildVercelStaticDist } = require("../scripts/vercel-build");
+    const distDir = buildVercelStaticDist({ runCheck: false });
+    try {
+      for (const page of ["index.html", "kenalan.html", "metode.html", "contoh.html", "kuis.html", "literasi.html", "manifest.json", "service-worker.js"]) {
+        assert.ok(fs.existsSync(path.join(distDir, page)), `Missing dist/${page}`);
+      }
+      assert.ok(fs.existsSync(path.join(distDir, "css", "style.css")));
+      assert.ok(fs.existsSync(path.join(distDir, "js", "script.js")));
+      assert.ok(fs.existsSync(path.join(distDir, "js", "chatbot.js")));
+      assert.ok(fs.existsSync(path.join(distDir, "icons", "icon-192.png")));
+      assert.ok(!fs.existsSync(path.join(distDir, "server.js")));
+      assert.ok(!fs.existsSync(path.join(distDir, ".env")));
+      assert.ok(!fs.existsSync(path.join(distDir, "api")));
+      assert.ok(!fs.existsSync(path.join(distDir, "database")));
+    } finally {
+      fs.rmSync(distDir, { recursive: true, force: true });
+    }
   });
 });
