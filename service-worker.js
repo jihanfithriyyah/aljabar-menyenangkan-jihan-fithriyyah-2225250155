@@ -3,7 +3,7 @@
    dan tetap terbuka walau sinyal hilang.
    Setiap kali ada perubahan besar, naikkan angka VERSI di bawah.
    ========================================================= */
-const VERSI = "aljabar-v3";
+const VERSI = "aljabar-v5";
 const FILE_UTAMA = [
   "./", "./index.html", "./kenalan.html", "./metode.html", "./contoh.html", "./kuis.html", "./literasi.html",
   "./css/style.css", "./js/script.js", "./js/chatbot.js", "./manifest.json",
@@ -26,7 +26,8 @@ self.addEventListener("activate", (e) => {
 
 // Ambil dari internet dulu (supaya selalu terbaru); kalau tidak ada sinyal, pakai simpanan
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.startsWith("/api/")) return;
   e.respondWith(
     fetch(e.request)
       .then((jawab) => {

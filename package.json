@@ -1,10 +1,20 @@
 {
   "name": "aljabar-menyenangkan",
-  "version": "2.0.0",
-  "description": "Website belajar menyederhanakan bentuk aljabar bersama Kak Jihan, dengan chatbot DeepSeek berbasis RMT dan Cognitive Load",
+  "version": "3.1.0",
+  "description": "Website belajar menyederhanakan bentuk aljabar bersama Kak Jihan AI 3.0 (Vercel + Neon PostgreSQL + Google Gemini)",
   "private": true,
   "scripts": {
-    "start": "node server.js"
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node --test tests/a-general-knowledge.test.js tests/b-context-understanding.test.js tests/c-math-reasoning.test.js tests/d-rmt-pedagogy.test.js tests/e-conversation-continuity.test.js tests/f-api-reliability-security.test.js",
+    "build": "node scripts/build-check.js",
+    "db:migrate": "node scripts/db-migrate.js",
+    "db:check": "node scripts/db-check.js"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
 }

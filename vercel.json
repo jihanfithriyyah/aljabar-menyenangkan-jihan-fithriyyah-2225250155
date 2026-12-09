@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "functions": {
+    "api/chat.js": {
+      "maxDuration": 25
+    }
+  },
+  "routes": [
+    {
+      "src": "^/(?:database|tests|scripts|netlify|api/_lib)(?:/.*)?$",
+      "status": 403
+    },
+    {
+      "src": "^/(?:server\\.js|package\\.json|package-lock\\.json|README\\.md|vercel\\.json|\\..*)$",
+      "status": 403
+    },
+    {
+      "src": "^/api/(.*)$",
+      "headers": {
+        "Cache-Control": "no-store, max-age=0",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/service-worker\\.js$",
+      "headers": {
+        "Cache-Control": "no-cache",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(.*)$",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "continue": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+.env
+.env.*
+.git
+.netlify
+.vercel
+database/
+netlify/
+tests/
+scripts/
+server.js
+README.md
+*.zip

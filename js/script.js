@@ -514,99 +514,8 @@ document.querySelectorAll(".tombol-buka").forEach((tombol) => {
 const layarMulai = document.getElementById("layar-mulai");
 
 if (layarMulai) {
-  // ---- Bank soal (jawaban = teks pilihan yang benar) ----
-  // Setiap soal diberi label indikator Mathematical Literacy:
-  // R = Mathematical Reasoning, F = Formulating Situations Mathematically,
-  // E = Employing Mathematical Concepts, Facts, and Procedures,
-  // I = Interpreting, Applying, and Evaluating Mathematical Outcomes
-  const SOAL = [
-    {
-      indikator: "R",
-      tanya: "Toko A menjual paket alat tulis seharga 3(2x + y) − x, sedangkan Toko B menjual paket seharga 2(2x + 2y). Harga satu buku adalah x dan harga satu pensil adalah y, dengan harga buku lebih mahal daripada pensil (x > y). Pernyataan mana yang benar?",
-      opsi: [
-        "Paket B lebih murah, karena A − B = x − y dan x > y",
-        "Paket A lebih murah, karena koefisien y pada paket A lebih kecil",
-        "Harga keduanya sama, karena jumlah koefisiennya sama-sama 8",
-        "Kedua paket tidak dapat dibandingkan"
-      ],
-      jawaban: "Paket B lebih murah, karena A − B = x − y dan x > y",
-      bahas: "Paket A = 6x + 3y − x = 5x + 3y. Paket B = 4x + 4y. Selisihnya A − B = x − y. Karena x > y, selisihnya positif, artinya paket A lebih mahal dan paket B lebih murah."
-    },
-    {
-      indikator: "R",
-      tanya: "Rani berkata, \"Bentuk 3x + 2y bisa disederhanakan menjadi 5xy.\" Pendapat mana yang paling tepat?",
-      opsi: [
-        "Rani salah, karena 3x dan 2y bukan suku sejenis sehingga tidak bisa digabung",
-        "Rani benar, karena 3 + 2 = 5",
-        "Rani salah, seharusnya hasilnya 6xy",
-        "Rani benar, karena variabel x dan y boleh digabung"
-      ],
-      jawaban: "Rani salah, karena 3x dan 2y bukan suku sejenis sehingga tidak bisa digabung",
-      bahas: "Hanya suku sejenis yang boleh dijumlahkan. 3x dan 2y memiliki variabel berbeda, jadi 3x + 2y sudah merupakan bentuk paling sederhana."
-    },
-    {
-      indikator: "F",
-      tanya: "Sebuah bingkai foto berbentuk persegi panjang dengan panjang (3x + 2) cm dan lebar (x − 1) cm. Bentuk aljabar paling sederhana untuk keliling bingkai tersebut adalah …",
-      opsi: ["8x + 2", "4x + 1", "7x + 3", "8x + 6"],
-      jawaban: "8x + 2",
-      bahas: "Keliling = 2 × panjang + 2 × lebar = 2(3x + 2) + 2(x − 1) = 6x + 4 + 2x − 2 = 8x + 2."
-    },
-    {
-      indikator: "F",
-      tanya: "Dina membeli 4 kotak pensil. Setiap kotak berisi (x + 3) pensil. Dina lalu memberikan 5 pensil kepada temannya. Bentuk aljabar yang menyatakan banyak pensil Dina sekarang adalah …",
-      opsi: ["4x + 7", "4x − 2", "4x + 12", "x + 7"],
-      jawaban: "4x + 7",
-      bahas: "Modelnya 4(x + 3) − 5 = 4x + 12 − 5 = 4x + 7 pensil. Angka 4 harus dikalikan ke x dan ke 3."
-    },
-    {
-      indikator: "F",
-      tanya: "Harga satu tiket masuk museum adalah x rupiah dan harga satu minuman adalah y rupiah. Sebuah rombongan membeli 5 tiket dan 5 minuman, lalu mendapat potongan seharga 2 minuman. Bentuk aljabar yang menyatakan total yang harus dibayar adalah …",
-      opsi: ["5(x + y) − 2y = 5x + 3y", "5(x + y) − 2 = 5x + 5y − 2", "5x + y − 2y = 5x − y", "5(x − 2y) = 5x − 10y"],
-      jawaban: "5(x + y) − 2y = 5x + 3y",
-      bahas: "5 tiket dan 5 minuman = 5(x + y). Potongan seharga 2 minuman = 2y. Total = 5x + 5y − 2y = 5x + 3y."
-    },
-    {
-      indikator: "E",
-      tanya: "Uang tabungan Rudi bertambah (8x + 3) ribu rupiah, lalu ia memakai (5x − 6) ribu rupiah untuk membeli buku. Bentuk paling sederhana dari sisa tambahan tabungan Rudi, yaitu (8x + 3) − (5x − 6), adalah …",
-      opsi: ["3x + 9", "3x − 3", "13x + 9", "13x − 3"],
-      jawaban: "3x + 9",
-      bahas: "Tanda minus di depan kurung mengubah semua tanda di dalamnya: 8x + 3 − 5x + 6 = (8x − 5x) + (3 + 6) = 3x + 9."
-    },
-    {
-      indikator: "E",
-      tanya: "Hasil dari −2(x − 5) adalah …",
-      opsi: ["−2x + 10", "−2x − 10", "2x − 10", "−2x + 5"],
-      jawaban: "−2x + 10",
-      bahas: "−2 × x = −2x dan −2 × (−5) = +10, karena negatif × negatif = positif."
-    },
-    {
-      indikator: "E",
-      tanya: "Bentuk sederhana dari 5(x + y) − 3(x − y) adalah …",
-      opsi: ["2x + 8y", "2x + 2y", "8x + 2y", "2x − 8y"],
-      jawaban: "2x + 8y",
-      bahas: "5x + 5y − 3x + 3y. Ingat −3 × (−y) = +3y. Hasilnya (5x − 3x) + (5y + 3y) = 2x + 8y."
-    },
-    {
-      indikator: "I",
-      tanya: "Budi menyederhanakan 7x − 2(x + 4) dan mendapat hasil 5x + 8. Pernyataan yang tepat tentang pekerjaan Budi adalah …",
-      opsi: ["Seharusnya 5x − 8, karena −2 × 4 = −8", "Jawaban Budi sudah benar", "Seharusnya 9x + 8", "Seharusnya 5x + 4"],
-      jawaban: "Seharusnya 5x − 8, karena −2 × 4 = −8",
-      bahas: "7x − 2x − 8 = 5x − 8. Budi lupa bahwa tanda minus di depan 2 ikut dikalikan ke angka 4."
-    },
-    {
-      indikator: "I",
-      tanya: "Sinta membawa uang 50 ribu rupiah untuk membeli 4 pulpen. Harga satu pulpen (x + 2) ribu rupiah. Sisa uang Sinta dinyatakan dengan 50 − 4(x + 2) = 42 − 4x. Jika x = 12, hasilnya 42 − 48 = −6. Apa arti hasil tersebut?",
-      opsi: [
-        "Uang Sinta tidak cukup, ia masih kurang Rp6.000",
-        "Sinta mendapat kembalian Rp6.000",
-        "Sisa uang Sinta adalah Rp6.000",
-        "Harga satu pulpen adalah Rp6.000"
-      ],
-      jawaban: "Uang Sinta tidak cukup, ia masih kurang Rp6.000",
-      bahas: "Harga satu pulpen 12 + 2 = 14 ribu, jadi 4 pulpen = 56 ribu, lebih dari 50 ribu. Hasil negatif (−6) artinya uangnya kurang 6 ribu rupiah."
-    }
-  ];
-
+  // Bank soal, kunci jawaban, pembahasan, dan penilaian berada sepenuhnya di backend (/api/chat).
+  // Frontend hanya menerima nomor, indikator, pertanyaan, dan opsi saat sesi kuis dimulai.
   const NAMA_INDIKATOR = {
     R: "Mathematical Reasoning",
     F: "Formulating Situations Mathematically",
@@ -625,10 +534,13 @@ if (layarMulai) {
   const elOpsi = document.getElementById("opsi-grid");
   const elBahas = document.getElementById("penjelasan-soal");
   const tombolBerikut = document.getElementById("tombol-berikut");
+  const tombolMulai = formNama.querySelector('button[type="submit"]');
+  const tombolUlang = document.getElementById("tombol-ulang");
 
   let nama = "";
   let nomor = 0;
-  let jawabanSiswa = [];
+  let soalAktif = [];
+  let sedangMemproses = false;
 
   // nama terakhir diingat di browser (kalau bisa)
   try { inputNama.value = localStorage.getItem("namaSiswaAljabar") || ""; } catch (e) {}
@@ -643,6 +555,34 @@ if (layarMulai) {
     return daftar.map((a) => [Math.random(), a]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
   }
 
+  function ambilClientKeyKuis() {
+    try {
+      let k = localStorage.getItem("aljabarClientKey");
+      if (!k) {
+        k = (window.crypto && typeof window.crypto.randomUUID === "function")
+          ? window.crypto.randomUUID()
+          : ("ck-" + Math.random().toString(36).slice(2) + Date.now().toString(36));
+        localStorage.setItem("aljabarClientKey", k);
+      }
+      return k;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  async function panggilApiKuis(payload) {
+    const r = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...payload, clientKey: ambilClientKeyKuis() })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      throw new Error(data.error || "Layanan kuis di server sedang tidak dapat dihubungi.");
+    }
+    return data;
+  }
+
   // ---- Layar 1: cek nama ----
   inputNama.addEventListener("input", () => {
     errorNama.textContent = "";
@@ -651,6 +591,7 @@ if (layarMulai) {
 
   formNama.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (sedangMemproses) return;
     const isi = inputNama.value.trim();
     if (isi.length < 2) {
       errorNama.textContent = isi ? "Nama terlalu pendek. Tulis minimal 2 huruf, ya." : "Tulis namamu dulu sebelum mulai kuis, ya.";
@@ -664,23 +605,48 @@ if (layarMulai) {
     mulaiKuis();
   });
 
-  function mulaiKuis() {
-    nomor = 0;
-    jawabanSiswa = [];
-    pindahLayar(layarSoal);
-    tampilSoal();
+  async function mulaiKuis() {
+    if (sedangMemproses) return;
+    sedangMemproses = true;
+    if (tombolMulai) tombolMulai.disabled = true;
+    errorNama.textContent = "";
+
+    try {
+      const data = await panggilApiKuis({ action: "quiz_start", namaSiswa: nama });
+      if (!data.quizToken || !Array.isArray(data.questions) || !data.questions.length) {
+        throw new Error("Data kuis dari server tidak lengkap.");
+      }
+      window.quizSessionToken = data.quizToken;
+      soalAktif = data.questions;
+      nomor = 0;
+      pindahLayar(layarSoal);
+      tampilSoal();
+    } catch (err) {
+      errorNama.textContent = err.message || "Gagal memuat kuis. Pastikan server aktif.";
+      pindahLayar(layarMulai);
+    } finally {
+      sedangMemproses = false;
+      if (tombolMulai) tombolMulai.disabled = false;
+    }
   }
 
   // ---- Layar 2: tampilkan soal ----
   function tampilSoal() {
-    const s = SOAL[nomor];
+    const s = soalAktif[nomor];
     elNo.textContent = nomor + 1;
-    elBilah.style.width = `${(nomor / SOAL.length) * 100}%`;
+    elBilah.style.width = `${(nomor / soalAktif.length) * 100}%`;
     // konteks soal untuk chatbot (tanpa kunci jawaban)
-    window.konteksKuis = { nomor: nomor + 1, tanya: s.tanya, opsi: s.opsi, sudahDijawab: false };
+    window.konteksKuis = {
+      nomor: s.nomor,
+      tanya: s.tanya,
+      opsi: s.opsi,
+      sudahDijawab: false,
+      quizToken: window.quizSessionToken || ""
+    };
     window.dispatchEvent(new Event("soal-berganti"));
-    elTanya.innerHTML = `<span style="display:inline-block;margin-bottom:8px;padding:3px 12px;border-radius:999px;background:var(--ungu-pucat);color:var(--ungu);font-size:0.78rem;font-weight:700">${NAMA_INDIKATOR[s.indikator]}</span><br>${nomor + 1}. ${s.tanya}`;
+    elTanya.innerHTML = `<span style="display:inline-block;margin-bottom:8px;padding:3px 12px;border-radius:999px;background:var(--ungu-pucat);color:var(--ungu);font-size:0.78rem;font-weight:700">${NAMA_INDIKATOR[s.indikator] || s.indikatorNama}</span><br>${nomor + 1}. ${s.tanya}`;
     elBahas.className = "penjelasan-soal";
+    elBahas.innerHTML = "";
     tombolBerikut.style.display = "none";
 
     elOpsi.innerHTML = "";
@@ -694,101 +660,132 @@ if (layarMulai) {
     });
   }
 
-  function pilihJawaban(tombol) {
-    const s = SOAL[nomor];
+  async function pilihJawaban(tombol) {
+    if (sedangMemproses) return;
+    sedangMemproses = true;
+    const s = soalAktif[nomor];
     const dipilih = tombol.dataset.teks;
-    const benar = dipilih === s.jawaban;
-    jawabanSiswa.push({ dipilih, benar });
-    if (window.konteksKuis) window.konteksKuis.sudahDijawab = true;
+    const semuaOpsi = [...elOpsi.querySelectorAll(".opsi")];
+    semuaOpsi.forEach((b) => { b.disabled = true; });
 
-    elOpsi.querySelectorAll(".opsi").forEach((b) => {
-      b.disabled = true;
-      if (b.dataset.teks === s.jawaban) b.classList.add("benar");
-    });
-    if (!benar) tombol.classList.add("salah");
+    try {
+      const data = await panggilApiKuis({
+        action: "quiz_answer",
+        quizToken: window.quizSessionToken || "",
+        nomor: s.nomor,
+        selectedOption: dipilih
+      });
 
-    elBahas.innerHTML = (benar ? "<b>Benar!</b> " : `<b>Belum tepat.</b> Jawaban yang benar: <b>${s.jawaban}</b>. `) + s.bahas;
-    elBahas.className = `penjelasan-soal tampil ${benar ? "ok" : "kurang"}`;
-    elBilah.style.width = `${((nomor + 1) / SOAL.length) * 100}%`;
+      if (data.quizToken) {
+        window.quizSessionToken = data.quizToken;
+      }
+      if (window.konteksKuis) {
+        window.konteksKuis.sudahDijawab = true;
+        window.konteksKuis.quizToken = window.quizSessionToken || "";
+      }
 
-    tombolBerikut.textContent = nomor === SOAL.length - 1 ? "Lihat Nilaiku →" : "Soal Berikutnya →";
-    tombolBerikut.style.display = "";
+      const benar = Boolean(data.correct);
+      semuaOpsi.forEach((b) => {
+        if (b.dataset.teks === data.correctAnswer) b.classList.add("benar");
+      });
+      if (!benar) tombol.classList.add("salah");
+
+      elBahas.innerHTML = (benar ? "<b>Benar!</b> " : `<b>Belum tepat.</b> Jawaban yang benar: <b>${data.correctAnswer}</b>. `) + (data.bahas || "");
+      elBahas.className = `penjelasan-soal tampil ${benar ? "ok" : "kurang"}`;
+      elBilah.style.width = `${((nomor + 1) / soalAktif.length) * 100}%`;
+
+      tombolBerikut.textContent = nomor === soalAktif.length - 1 ? "Lihat Nilaiku →" : "Soal Berikutnya →";
+      tombolBerikut.style.display = "";
+    } catch (err) {
+      semuaOpsi.forEach((b) => { b.disabled = false; });
+      elBahas.textContent = err.message || "Gagal memeriksa jawaban. Coba klik lagi, ya.";
+      elBahas.className = "penjelasan-soal tampil kurang";
+    } finally {
+      sedangMemproses = false;
+    }
   }
 
   tombolBerikut.addEventListener("click", () => {
-    if (nomor < SOAL.length - 1) { nomor++; tampilSoal(); }
+    if (sedangMemproses) return;
+    if (nomor < soalAktif.length - 1) { nomor++; tampilSoal(); }
     else tampilHasil();
   });
 
-  // ---- Layar 3: hasil ----
-  function tampilHasil() {
-    window.konteksKuis = null;
-    const jumlahBenar = jawabanSiswa.filter((j) => j.benar).length;
-    const nilai = jumlahBenar * 10;
-    const namaDepan = nama.split(" ")[0];
-    const inisial = nama.split(/\s+/).slice(0, 2).map((k) => k[0]).join("").toUpperCase();
+  // ---- Layar 3: hasil (dihitung sepenuhnya oleh backend) ----
+  async function tampilHasil() {
+    if (sedangMemproses) return;
+    sedangMemproses = true;
+    try {
+      const hasil = await panggilApiKuis({
+        action: "quiz_finish",
+        quizToken: window.quizSessionToken || "",
+        namaSiswa: nama
+      });
 
-    let pesanJihan, pesanSiswa, bintang;
-    if (nilai >= 90) {
-      pesanJihan = `Luar biasa, ${namaDepan}! Nilaimu ${nilai}. Kamu sudah jago menyederhanakan aljabar!`;
-      pesanSiswa = `Yeay! Nilaiku ${nilai}! Terima kasih, Kak Jihan!`; bintang = 3;
-    } else if (nilai >= 70) {
-      pesanJihan = `Hebat, ${namaDepan}! Nilaimu ${nilai}. Sedikit lagi jadi sempurna!`;
-      pesanSiswa = `Nilaiku ${nilai}! Aku akan cek lagi soal yang salah.`; bintang = 2;
-    } else if (nilai >= 50) {
-      pesanJihan = `Lumayan, ${namaDepan}! Nilaimu ${nilai}. Ayo pelajari lagi bagian tanda negatif dan distributif.`;
-      pesanSiswa = `Nilaiku ${nilai}. Aku mau belajar lagi supaya lebih baik!`; bintang = 1;
-    } else {
-      pesanJihan = `Jangan menyerah, ${namaDepan}! Nilaimu ${nilai}. Yuk baca lagi materinya, lalu coba sekali lagi.`;
-      pesanSiswa = `Nilaiku ${nilai}. Aku akan belajar lagi dan mencoba lagi!`; bintang = 0;
+      window.konteksKuis = null;
+      const { jumlahBenar, jumlahSalah, nilai, indikatorSkor, hasilPerSoal } = hasil;
+      const namaDepan = nama.split(" ")[0];
+      const inisial = nama.split(/\s+/).slice(0, 2).map((k) => k[0]).join("").toUpperCase();
+
+      let pesanJihan, pesanSiswa, bintang;
+      if (nilai >= 90) {
+        pesanJihan = `Luar biasa, ${namaDepan}! Nilaimu ${nilai}. Kamu sudah jago menyederhanakan aljabar!`;
+        pesanSiswa = `Yeay! Nilaiku ${nilai}! Terima kasih, Kak Jihan!`; bintang = 3;
+      } else if (nilai >= 70) {
+        pesanJihan = `Hebat, ${namaDepan}! Nilaimu ${nilai}. Sedikit lagi jadi sempurna!`;
+        pesanSiswa = `Nilaiku ${nilai}! Aku akan cek lagi soal yang salah.`; bintang = 2;
+      } else if (nilai >= 50) {
+        pesanJihan = `Lumayan, ${namaDepan}! Nilaimu ${nilai}. Ayo pelajari lagi bagian tanda negatif dan distributif.`;
+        pesanSiswa = `Nilaiku ${nilai}. Aku mau belajar lagi supaya lebih baik!`; bintang = 1;
+      } else {
+        pesanJihan = `Jangan menyerah, ${namaDepan}! Nilaimu ${nilai}. Yuk baca lagi materinya, lalu coba sekali lagi.`;
+        pesanSiswa = `Nilaiku ${nilai}. Aku akan belajar lagi dan mencoba lagi!`; bintang = 0;
+      }
+
+      document.getElementById("ucapan-jihan").textContent = pesanJihan;
+      document.getElementById("ucapan-siswa").textContent = pesanSiswa;
+      document.getElementById("inisial-siswa").textContent = inisial;
+      document.getElementById("nama-hasil").textContent = nama;
+      document.getElementById("jumlah-benar").textContent = jumlahBenar;
+      document.getElementById("jumlah-salah").textContent = jumlahSalah;
+      document.getElementById("nilai-kecil").textContent = nilai;
+      document.getElementById("bintang").innerHTML =
+        [0, 1, 2].map((i) => `<span class="${i < bintang ? "" : "mati"}">★</span>`).join("");
+
+      // daftar pembahasan dari backend
+      document.getElementById("daftar-bahas").innerHTML = "<h3 style='margin-bottom:12px'>Pembahasan Semua Soal</h3>" +
+        hasilPerSoal.map((item) => `<div class="bahas-item ${item.benar ? "" : "salah"}">
+          <p class="q">${item.nomor}. [${item.indikatorNama}] ${item.tanya}</p>
+          <p>Jawabanmu: <b>${item.dipilih}</b> ${item.benar ? "✓" : "✗"}</p>
+          ${item.benar ? "" : `<p>Jawaban benar: <b>${item.jawabanBenar}</b></p>`}
+          <p>${item.bahas}</p>
+        </div>`).join("");
+      document.getElementById("daftar-bahas").classList.remove("buka");
+      document.getElementById("tombol-bahas").textContent = "Lihat Pembahasan";
+
+      // skor per indikator Mathematical Literacy
+      let kotakIndikator = document.getElementById("skor-indikator");
+      if (!kotakIndikator) {
+        kotakIndikator = document.createElement("div");
+        kotakIndikator.id = "skor-indikator";
+        kotakIndikator.style.cssText = "margin: 0 0 24px; padding: 18px 20px; border-radius: 16px; background: var(--latar);";
+        document.querySelector("#layar-hasil .ringkasan").after(kotakIndikator);
+      }
+      kotakIndikator.innerHTML = "<h3 style='font-size:1rem;margin-bottom:12px'>Skor per Indikator Mathematical Literacy</h3>" +
+        indikatorSkor.map((ind) => `<div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:4px"><span>${ind.nama}</span><b>${ind.benar}/${ind.total}</b></div>
+          <div style="height:10px;border-radius:999px;background:var(--ungu-pucat);overflow:hidden"><div style="height:100%;width:${ind.persen}%;border-radius:999px;background:linear-gradient(90deg,var(--ungu-cerah),var(--ungu))"></div></div>
+        </div>`).join("");
+
+      pindahLayar(layarHasil);
+      animasiNilai(nilai);
+      if (nilai >= 70) konfeti();
+    } catch (err) {
+      elBahas.textContent = err.message || "Gagal menghitung nilai akhir di server.";
+      elBahas.className = "penjelasan-soal tampil kurang";
+    } finally {
+      sedangMemproses = false;
     }
-
-    document.getElementById("ucapan-jihan").textContent = pesanJihan;
-    document.getElementById("ucapan-siswa").textContent = pesanSiswa;
-    document.getElementById("inisial-siswa").textContent = inisial;
-    document.getElementById("nama-hasil").textContent = nama;
-    document.getElementById("jumlah-benar").textContent = jumlahBenar;
-    document.getElementById("jumlah-salah").textContent = SOAL.length - jumlahBenar;
-    document.getElementById("nilai-kecil").textContent = nilai;
-    document.getElementById("bintang").innerHTML =
-      [0, 1, 2].map((i) => `<span class="${i < bintang ? "" : "mati"}">★</span>`).join("");
-
-    // daftar pembahasan
-    document.getElementById("daftar-bahas").innerHTML = "<h3 style='margin-bottom:12px'>Pembahasan Semua Soal</h3>" +
-      SOAL.map((s, i) => {
-        const j = jawabanSiswa[i];
-        return `<div class="bahas-item ${j.benar ? "" : "salah"}">
-          <p class="q">${i + 1}. [${NAMA_INDIKATOR[s.indikator]}] ${s.tanya}</p>
-          <p>Jawabanmu: <b>${j.dipilih}</b> ${j.benar ? "✓" : "✗"}</p>
-          ${j.benar ? "" : `<p>Jawaban benar: <b>${s.jawaban}</b></p>`}
-          <p>${s.bahas}</p>
-        </div>`;
-      }).join("");
-    document.getElementById("daftar-bahas").classList.remove("buka");
-    document.getElementById("tombol-bahas").textContent = "Lihat Pembahasan";
-
-    // skor per indikator Mathematical Literacy
-    let kotakIndikator = document.getElementById("skor-indikator");
-    if (!kotakIndikator) {
-      kotakIndikator = document.createElement("div");
-      kotakIndikator.id = "skor-indikator";
-      kotakIndikator.style.cssText = "margin: 0 0 24px; padding: 18px 20px; border-radius: 16px; background: var(--latar);";
-      document.querySelector("#layar-hasil .ringkasan").after(kotakIndikator);
-    }
-    kotakIndikator.innerHTML = "<h3 style='font-size:1rem;margin-bottom:12px'>Skor per Indikator Mathematical Literacy</h3>" +
-      Object.keys(NAMA_INDIKATOR).map((kode) => {
-        const daftar = SOAL.map((s, i) => ({ s, j: jawabanSiswa[i] })).filter((d) => d.s.indikator === kode);
-        const benar = daftar.filter((d) => d.j.benar).length;
-        const persen = Math.round((benar / daftar.length) * 100);
-        return `<div style="margin-bottom:10px">
-          <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:4px"><span>${NAMA_INDIKATOR[kode]}</span><b>${benar}/${daftar.length}</b></div>
-          <div style="height:10px;border-radius:999px;background:var(--ungu-pucat);overflow:hidden"><div style="height:100%;width:${persen}%;border-radius:999px;background:linear-gradient(90deg,var(--ungu-cerah),var(--ungu))"></div></div>
-        </div>`;
-      }).join("");
-
-    pindahLayar(layarHasil);
-    animasiNilai(nilai);
-    if (nilai >= 70) konfeti();
   }
 
   // angka nilai naik pelan-pelan
@@ -839,7 +836,7 @@ if (layarMulai) {
     const buka = daftar.classList.toggle("buka");
     e.target.textContent = buka ? "Tutup Pembahasan" : "Lihat Pembahasan";
   });
-  document.getElementById("tombol-ulang").addEventListener("click", mulaiKuis);
+  if (tombolUlang) tombolUlang.addEventListener("click", mulaiKuis);
 }
 
 /* =========================================================
